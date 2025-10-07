@@ -4,8 +4,6 @@ extends PanelContainer
 # The '$' is shorthand for get_node("AnimationPlayer")
 @export var anim_player: AnimationPlayer 
 
-
-
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	# We don't need anything here yet, but we keep the function.
