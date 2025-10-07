@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://dw4ndyxs5lxma"]
 
-[ext_resource type="Script" uid="uid://bqtns0ewhlj17" path="res://Scenes/shop_item.gd" id="1_a7bh2"]
+[ext_resource type="Script" uid="uid://cqtdktbs3gism" path="res://scripts/shop_item.gd" id="1_hy2ae"]
 
 [sub_resource type="Animation" id="Animation_wa6yl"]
 length = 0.001
@@ -56,10 +56,9 @@ _data = {
 &"hover_out": SubResource("Animation_jmrlc")
 }
 
-[node name="Item (Panel Container)" type="PanelContainer" node_paths=PackedStringArray("anim_player")]
+[node name="Item (Panel Container)" type="PanelContainer"]
 custom_minimum_size = Vector2(150, 150)
-script = ExtResource("1_a7bh2")
-anim_player = NodePath("AnimationPlayer")
+script = ExtResource("1_hy2ae")
 
 [node name="VBox_Content" type="VBoxContainer" parent="."]
 layout_mode = 2
