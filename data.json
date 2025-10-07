@@ -1,0 +1,24 @@
+{
+	"BOFA": {
+		"IP": "72.12.3.1",
+		"PORTS": [100, 200, 300, 400, 500, 600],
+		"UNSECURED_PORTS": [300, 600],
+		"USERS": {
+			"Mark Wazoski": {
+			"PASSWORD": "Gee@121",
+			"ACC_num": 8891823,
+			"Balance": 38130,
+			},
+			"Lebron Stark": {
+				"PASSWORD": "TERR@1121",
+				"ACC_num": 1231112,
+				"Balance": 72120,
+			},
+			"Captain Philidalphia": {
+				"PASSWORD": "CP@67",
+				"ACC_num": 4255722,
+				"Balance": 40041,
+			}
+		}
+	},
+}

@@ -6,28 +6,44 @@ extends Control
 
 # preload your TerminalInput scene
 var TerminalInputScene = preload("res://scenes/terminal miscs/Input.tscn")
+var displayText = preload("res://scenes/terminal miscs/displayText.tscn")
+
+var cli = CLI.new()
 
 func _ready():
 	# Connect the signal from the original LineEdit
 	var input_field = original_terminal.get_node("Input")
 	input_field.connect("text_submitted", Callable(self, "_on_command_entered"))
+	
+	
 
 
 func _on_command_entered(text: String):
 	if text.strip_edges() == "":
 		return
-
-	# --- Create a new terminal line ---
+	
+	var input_Text = original_terminal.get_node("Input").text
+	
+	var tokens = text.strip_edges().split(" ")
+	var a = []
+	var processed_string = ""
+	
+	if tokens[1] == "dig":
+		a = CLI.dig(tokens[2])
+		processed_string = CLI.string_processor(a, 0)
+		
+	if tokens[1] == "scan":
+		a = CLI.scan(tokens[2])
+		processed_string = CLI.string_processor(a, 1)
+	
+	var new_text = displayText.instantiate()
+	new_text.get_node("Text").text = processed_string
+	
+	terminal_parent.add_child(new_text)
+	
 	var new_terminal = TerminalInputScene.instantiate()
-
-	# Optionally copy the entered text into the new terminal's label
-
-	# Clear the original input field for the next command
-	original_terminal.get_node("Input").text = ""
-
-	# Add the new terminal instance to the VBoxContainer
+	
 	terminal_parent.add_child(new_terminal)
-
-	# Connect the new LineEdit signal as well
+	
 	var new_input_field = new_terminal.get_node("Input")
 	new_input_field.connect("text_submitted", Callable(self, "_on_command_entered"))

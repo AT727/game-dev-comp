@@ -12,7 +12,7 @@ func openApp(scene: PackedScene):
 		add_child(tutorial_app)
 	else:
 		tutorial_app.openWindow()
-	print(button)
+	
 
 func _ready():
 	button.pressed.connect(
