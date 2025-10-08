@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://bd65klmkqlntn"]
+[gd_scene load_steps=10 format=3 uid="uid://bd65klmkqlntn"]
 
 [ext_resource type="Script" uid="uid://cojutu07wr4q8" path="res://scripts/desktop.gd" id="1_xnvl7"]
 [ext_resource type="Texture2D" uid="uid://dlqf6fssqmpfh" path="res://assets/desktop.png" id="2_a1iwr"]
@@ -19,6 +19,10 @@ region_rect = Rect2(592, 0, 592, 672)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ik535"]
 texture = ExtResource("4_ra1mf")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a1iwr"]
+texture = ExtResource("3_5mnb0")
+region_rect = Rect2(1168, 0, 648, 600)
 
 [node name="Desktop" type="Control"]
 layout_mode = 3
@@ -43,9 +47,9 @@ expand_mode = 1
 [node name="TutorialButton" type="Button" parent="Background"]
 layout_mode = 1
 offset_left = 63.0
-offset_top = 54.0
+offset_top = 36.0
 offset_right = 201.0
-offset_bottom = 145.0
+offset_bottom = 127.0
 theme_override_styles/normal = SubResource("StyleBoxTexture_gb5sv")
 
 [node name="TutorialLabel" type="Label" parent="Background/TutorialButton"]
@@ -56,7 +60,7 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -69.0
-offset_top = -91.0
+offset_top = -15.0
 offset_right = 67.0
 offset_bottom = 24.0
 grow_horizontal = 2
@@ -65,15 +69,15 @@ text = "Tutorial"
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[node name="ShopButton" type="Button" parent="Background"]
+[node name="BankButton" type="Button" parent="Background"]
 layout_mode = 0
 offset_left = 64.0
-offset_top = 507.0
+offset_top = 478.0
 offset_right = 204.0
-offset_bottom = 621.0
+offset_bottom = 592.0
 theme_override_styles/normal = SubResource("StyleBoxTexture_qfcxt")
 
-[node name="BankLabel" type="Label" parent="Background/ShopButton"]
+[node name="BankLabel" type="Label" parent="Background/BankButton"]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -91,9 +95,9 @@ text = "Bank"
 [node name="BrowserButton" type="Button" parent="Background"]
 layout_mode = 0
 offset_left = 72.0
-offset_top = 338.0
+offset_top = 326.0
 offset_right = 191.0
-offset_bottom = 447.0
+offset_bottom = 435.0
 theme_override_styles/normal = SubResource("StyleBoxTexture_dye3h")
 
 [node name="BrowserLabel" type="Label" parent="Background/BrowserButton"]
@@ -114,9 +118,9 @@ text = "Browser"
 [node name="TerminalButton" type="Button" parent="Background"]
 layout_mode = 0
 offset_left = 70.0
-offset_top = 203.0
+offset_top = 187.0
 offset_right = 198.0
-offset_bottom = 287.0
+offset_bottom = 271.0
 theme_override_styles/normal = SubResource("StyleBoxTexture_ik535")
 
 [node name="TerminalLabel" type="Label" parent="Background/TerminalButton"]
@@ -133,3 +137,26 @@ offset_bottom = 24.0
 grow_horizontal = 2
 grow_vertical = 0
 text = "Terminal"
+
+[node name="ShopButton" type="Button" parent="Background"]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 643.0
+offset_right = 202.0
+offset_bottom = 767.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_a1iwr")
+
+[node name="ShopLabel" type="Label" parent="Background/ShopButton"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = 3.0
+offset_right = 20.0
+offset_bottom = 26.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Shop"

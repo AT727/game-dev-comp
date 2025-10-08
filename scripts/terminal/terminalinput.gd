@@ -2,6 +2,7 @@ extends Control
 
 @onready var terminal_parent = $Window/Parent/VBoxContainer
 @onready var original_terminal = $Window/Parent/VBoxContainer.find_child("Terminal Input", true, false)
+@onready var window = $Window
 
 
 # preload your TerminalInput scene
@@ -12,11 +13,16 @@ var cli = CLI.new()
 
 func _ready():
 	# Connect the signal from the original LineEdit
+	window.close_requested.connect(
+		func(): window.hide()
+	)
+	window.hide()
 	var input_field = original_terminal.get_node("Input")
 	input_field.connect("text_submitted", Callable(self, "_on_command_entered"))
 	
-	
-
+func openWindow():
+	window.show()
+	window.grab_focus()
 
 func _on_command_entered(text: String):
 	if text.strip_edges() == "":

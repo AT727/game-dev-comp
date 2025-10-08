@@ -4,6 +4,7 @@ extends Control
 @onready var tutorialButton = $Background/TutorialButton
 @onready var terminalButton = $Background/TerminalButton
 
+
 #scenes for apps
 @onready var tutorialScene = preload("res://Scenes/Tutorial.tscn")
 @onready var terminalScene = preload("res://scenes/terminal.tscn")
@@ -30,14 +31,7 @@ func _ready():
 	initApps()
 	
 	tutorialButton.pressed.connect(tutorial_app.openWindow)
-	
-	#tutorialButton.pressed.connect(
-		#func(): openApp(tutorialScene) 
-	#)
-	#
-	#terminalButton.pressed.connect(
-		#func(): openApp(terminalScene) 
-	#)
-	
+	terminalButton.pressed.connect(terminal_app.openWindow)
+
 	
 	 
