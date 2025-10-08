@@ -4,19 +4,18 @@ extends Control
 @onready var original_terminal = $Window/Parent/VBoxContainer.find_child("Terminal Input", true, false)
 @onready var window = $Window
 
-
-# preload your TerminalInput scene
 var TerminalInputScene = preload("res://scenes/terminal miscs/Input.tscn")
 var displayText = preload("res://scenes/terminal miscs/displayText.tscn")
+var hashmini = preload("res://scenes/terminal miscs/hash_minigame.tscn")
 
 var cli = CLI.new()
 
 func _ready():
-	# Connect the signal from the original LineEdit
 	window.close_requested.connect(
 		func(): window.hide()
 	)
 	window.hide()
+	
 	var input_field = original_terminal.get_node("Input")
 	input_field.connect("text_submitted", Callable(self, "_on_command_entered"))
 	
@@ -33,19 +32,38 @@ func _on_command_entered(text: String):
 	var tokens = text.strip_edges().split(" ")
 	var a = []
 	var processed_string = ""
+	var cont = true 
 	
-	if tokens[1] == "dig":
+	if tokens[1].to_lower() == "dig":
 		a = CLI.dig(tokens[2])
 		processed_string = CLI.string_processor(a, 0)
 		
-	if tokens[1] == "scan":
+	if tokens[1].to_lower() == "scan":
 		a = CLI.scan(tokens[2])
 		processed_string = CLI.string_processor(a, 1)
+		
+	if tokens[1] == "hash":
+		if not CLI.hash(tokens[2]).size() == 0:
+			a = CLI.hash(tokens[2])
+			processed_string = CLI.string_processor(a, 2)
+		else:
+			processed_string = ""
+			cont  = false
+			var hashinstantiate = hashmini.instantiate()
+			add_child(hashinstantiate)
+			
+			hashinstantiate.popup_centered()
+			
+			hashinstantiate.close_requested.connect(func():
+				hashinstantiate.hide()
+				
+			)
 	
-	var new_text = displayText.instantiate()
-	new_text.get_node("Text").text = processed_string
+	if cont: 
+		var new_text = displayText.instantiate()
+		new_text.get_node("Text").text = processed_string
 	
-	terminal_parent.add_child(new_text)
+		terminal_parent.add_child(new_text)
 	
 	var new_terminal = TerminalInputScene.instantiate()
 	
