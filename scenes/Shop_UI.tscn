@@ -24,12 +24,13 @@ grow_vertical = 2
 layout_mode = 2
 
 [node name="Control (Spacer)" type="Control" parent="Main_Panel/VBox_Main_Content"]
-custom_minimum_size = Vector2(0, 100)
+custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
 
 [node name="Title_Label (Label1)" type="Label" parent="Main_Panel/VBox_Main_Content"]
 layout_mode = 2
-text = "Items to Buy"
+theme_override_font_sizes/font_size = 36
+text = "Tools & Payloads"
 horizontal_alignment = 1
 uppercase = true
 
@@ -38,9 +39,31 @@ layout_mode = 2
 
 [node name="HBox_Items (HBoxContainer)" type="HBoxContainer" parent="Main_Panel/VBox_Main_Content/Center_Item_Row (CenterContainer)"]
 layout_mode = 2
+theme_override_constants/separation = 60
 
 [node name="Item1" type="PanelContainer" parent="Main_Panel/VBox_Main_Content/Center_Item_Row (CenterContainer)/HBox_Items (HBoxContainer)"]
 custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Main_Panel/VBox_Main_Content/Center_Item_Row (CenterContainer)/HBox_Items (HBoxContainer)/Item1"]
+layout_mode = 2
+
+[node name="ItemName" type="Label" parent="Main_Panel/VBox_Main_Content/Center_Item_Row (CenterContainer)/HBox_Items (HBoxContainer)/Item1/VBoxContainer"]
+layout_mode = 2
+text = "Overclock Serum"
+horizontal_alignment = 1
+
+[node name="IconSpace" type="Control" parent="Main_Panel/VBox_Main_Content/Center_Item_Row (CenterContainer)/HBox_Items (HBoxContainer)/Item1/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PriceLabel" type="Label" parent="Main_Panel/VBox_Main_Content/Center_Item_Row (CenterContainer)/HBox_Items (HBoxContainer)/Item1/VBoxContainer"]
+layout_mode = 2
+
+[node name="Buy" type="Button" parent="Main_Panel/VBox_Main_Content/Center_Item_Row (CenterContainer)/HBox_Items (HBoxContainer)/Item1/VBoxContainer"]
+layout_mode = 2
+
+[node name="Icon (TextureRect)" type="TextureRect" parent="Main_Panel/VBox_Main_Content/Center_Item_Row (CenterContainer)/HBox_Items (HBoxContainer)/Item1"]
 layout_mode = 2
 
 [node name="Item2" type="PanelContainer" parent="Main_Panel/VBox_Main_Content/Center_Item_Row (CenterContainer)/HBox_Items (HBoxContainer)"]
