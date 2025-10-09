@@ -1,3 +1,46 @@
+[gd_scene load_steps=8 format=3 uid="uid://dw4ndyxs5lxma"]
+
+[ext_resource type="Script" uid="uid://cvaj37hp8hmvo" path="res://scripts/shop_item.gd" id="1_hy2ae"]
+[ext_resource type="AudioStream" uid="uid://bhfmgivmymhxk" path="res://assets/sounds/coin-257878-_1_.wav" id="2_o7tpo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o7tpo"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.078431375, 0.105882354, 0.08627451, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 1, 0.6117647, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="SystemFont" id="SystemFont_o7tpo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cc224"]
+content_margin_left = 6.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+bg_color = Color(0, 1, 0.6117647, 0.23529412)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tm0gs"]
+bg_color = Color(0.015686275, 0.8509804, 1, 0.78431374)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hhnw8"]
+bg_color = Color(0, 0.6117647, 0.5882353, 0.627451)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 [gd_scene load_steps=6 format=3 uid="uid://dw4ndyxs5lxma"]
 
 [ext_resource type="Script" uid="uid://cvaj37hp8hmvo" path="res://scripts/shop_item.gd" id="1_hy2ae"]
@@ -58,11 +101,25 @@ _data = {
 
 [node name="Item (Panel Container)" type="PanelContainer"]
 custom_minimum_size = Vector2(150, 150)
+theme_override_styles/panel = SubResource("StyleBoxFlat_o7tpo")
 script = ExtResource("1_hy2ae")
+
+[node name="Background" type="Control" parent="."]
+layout_mode = 2
+
+[node name="Glow" type="ColorRect" parent="Background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 1, 0.6117647, 0.05490196)
 
 [node name="VBox_Content" type="VBoxContainer" parent="."]
 layout_mode = 2
-mouse_filter = 2
+mouse_filter = 0
 
 [node name="Name_Label" type="Label" parent="VBox_Content"]
 layout_mode = 2
@@ -81,10 +138,14 @@ horizontal_alignment = 1
 
 [node name="Buy_Button" type="Button" parent="VBox_Content"]
 layout_mode = 2
-mouse_filter = 2
+theme_override_fonts/font = SubResource("SystemFont_o7tpo")
+theme_override_styles/normal = SubResource("StyleBoxFlat_cc224")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tm0gs")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hhnw8")
 text = "BUY"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_6o14k")
-}
+[node name="BuySound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_o7tpo")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
