@@ -1,10 +1,6 @@
-[gd_scene load_steps=3 format=3 uid="uid://dshj0y74jtisv"]
-
-[ext_resource type="Script" uid="uid://blht6jcq44tp1" path="res://scripts/shop_ui.gd" id="1_drdf4"]
-[ext_resource type="PackedScene" uid="uid://dw4ndyxs5lxma" path="res://scenes/Shop_Item.tscn" id="2_s27q3"]
+[gd_scene format=3 uid="uid://dshj0y74jtisv"]
 
 [node name="Shop_Ui" type="Control"]
-custom_minimum_size = Vector2(1024, 600)
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,29 +11,6 @@ offset_right = 2.0
 offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_drdf4")
-shop_item_scene = ExtResource("2_s27q3")
-
-[node name="BG" type="ColorRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.039215688, 0.05882353, 0.050980393, 1)
-
-[node name="TopBar" type="MarginContainer" parent="BG"]
-custom_minimum_size = Vector2(20, 65)
-layout_mode = 0
-offset_left = 25.0
-offset_top = 20.0
-offset_right = 125.0
-offset_bottom = 85.0
-
-[node name="MoneyLabel" type="Label" parent="BG/TopBar"]
-layout_mode = 2
-text = "Wallet: $ 0"
 
 [node name="Main_Panel" type="PanelContainer" parent="."]
 layout_mode = 1
@@ -51,13 +24,12 @@ grow_vertical = 2
 layout_mode = 2
 
 [node name="Control (Spacer)" type="Control" parent="Main_Panel/VBox_Main_Content"]
-custom_minimum_size = Vector2(0, 300)
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 
 [node name="Title_Label (Label1)" type="Label" parent="Main_Panel/VBox_Main_Content"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "Tools & Payloads"
+text = "Items to Buy"
 horizontal_alignment = 1
 uppercase = true
 
@@ -66,4 +38,19 @@ layout_mode = 2
 
 [node name="HBox_Items (HBoxContainer)" type="HBoxContainer" parent="Main_Panel/VBox_Main_Content/Center_Item_Row (CenterContainer)"]
 layout_mode = 2
-theme_override_constants/separation = 60
+
+[node name="Item1" type="PanelContainer" parent="Main_Panel/VBox_Main_Content/Center_Item_Row (CenterContainer)/HBox_Items (HBoxContainer)"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+
+[node name="Item2" type="PanelContainer" parent="Main_Panel/VBox_Main_Content/Center_Item_Row (CenterContainer)/HBox_Items (HBoxContainer)"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+
+[node name="Item3" type="PanelContainer" parent="Main_Panel/VBox_Main_Content/Center_Item_Row (CenterContainer)/HBox_Items (HBoxContainer)"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+
+[node name="Item4" type="PanelContainer" parent="Main_Panel/VBox_Main_Content/Center_Item_Row (CenterContainer)/HBox_Items (HBoxContainer)"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
