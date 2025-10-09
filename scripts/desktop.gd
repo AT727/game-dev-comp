@@ -39,7 +39,6 @@ func initApps():
 func _ready():
 	initApps()
 	
-	FBIAttack_app.call("start_attack")
 	tutorialButton.pressed.connect(tutorial_app.openWindow)
 	terminalButton.pressed.connect(terminal_app.openWindow)
 	
