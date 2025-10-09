@@ -20,14 +20,34 @@
 ##  - Node name: GameState
 ##
 ## ------------------------------------------------------------
+
+#extends Node
+#
+#var money: int = 1000
+#var debt: int = 5000
+#
+#func add_money(amount: int): money += amount
+#func subtract_money(amount: int): money -= amount
+#func pay_debt(amount: int):
+	#var payment = min(amount, debt)
+	#debt -= payment
+	#money -= payment
+	
+	
+
 extends Node
 
-var money: int = 1000
-var debt: int = 5000
+var money: int = 1000  # Starting money
 
-func add_money(amount: int): money += amount
-func subtract_money(amount: int): money -= amount
-func pay_debt(amount: int):
-	var payment = min(amount, debt)
-	debt -= payment
-	money -= payment
+func add_money(amount: int):
+	money += amount
+	print("Money added:", amount, "Total =", money)
+
+func spend_money(amount: int) -> bool:
+	if money >= amount:
+		money -= amount
+		print("Money spent:", amount, "Remaining =", money)
+		return true
+	else:
+		print("Not enough money!")
+		return false

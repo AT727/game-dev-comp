@@ -9,27 +9,48 @@ signal buy_pressed(item_data)
 @onready var icon_space = $VBox_Content/Icon_Space
 @onready var price_label = $VBox_Content/Price_Label
 @onready var buy_button = $VBox_Content/Buy_Button
+@onready var glow = $Background/Glow
+@onready var buy_sound = $BuySound  # if you added it
 
-var normal_color = Color(0.1, 0.1, 0.1, 1)
-var hover_color = Color(0.25, 0.25, 0.25, 1)
+# Colors
+var normal_modulate = Color8(255,255,255) # default
+var hover_overlay_alpha = 70  # best controlled via Color8 alpha in Glow
 
 func _ready():
 	name_label.text = item_name
-	price_label.text = "$" + str(price)
+	price_label.text = "₵ " + str(price)
 	if icon:
 		icon_space.texture = icon
-	buy_button.connect("pressed", Callable(self, "_on_buy_pressed"))
-	mouse_filter = Control.MOUSE_FILTER_PASS
 
+	buy_button.connect("pressed", Callable(self, "_on_buy_pressed"))
+
+	# connect mouse signals (if not connected in editor)
+	# self.mouse_entered.connect(Callable(self, "_on_mouse_entered"))
+	# self.mouse_exited.connect(Callable(self, "_on_mouse_exited"))
 
 func _on_buy_pressed():
-	#print("Buy button clicked on: ", item_name)
-	$BuySound.play()
-	await get_tree().create_timer(0.2).timeout
-	emit_signal("buy_pressed", { "name": item_name, "price": price })
-	
+	if buy_sound:
+		buy_sound.play()
+	emit_signal("buy_pressed", {"name": item_name, "price": price})
+
 func _on_mouse_entered():
-	modulate = hover_color
+	# Fade in the glow
+	if glow:
+		var target_color = glow.color
+		target_color.a = 0.35
+		create_tween().tween_property(glow, "color:a", target_color.a, 0.12)
+
+	# Scale effect (Godot 4 uses 'scale' instead of 'rect_scale')
+	var tween = create_tween()
+	tween.set_trans(Tween.TRANS_SINE)
+	tween.set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "scale", Vector2(1.06, 1.06), 0.12)
 
 func _on_mouse_exited():
-	modulate = normal_color
+	if glow:
+		create_tween().tween_property(glow, "color:a", 0.0, 0.12)
+
+	var tween = create_tween()
+	tween.set_trans(Tween.TRANS_SINE)
+	tween.set_ease(Tween.EASE_IN)
+	tween.tween_property(self, "scale", Vector2(1, 1), 0.18)

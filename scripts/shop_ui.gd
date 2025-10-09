@@ -8,6 +8,12 @@ extends Control
 
 func _ready():
 	_populate_items()
+	update_money_label()
+	
+	
+func update_money_label():
+	$BG/TopBar/MoneyLabel.text = "Wallet: $" + str(GameState.money)
+	
 
 func _populate_items():
 	# Example data – you can replace this with your actual item list later
@@ -25,9 +31,10 @@ func _populate_items():
 		items_container.add_child(new_item)
 
 func _on_item_bought(item_data):
-	if GameState.money >= item_data["price"]:
-		GameState.subtract_money(item_data["price"])
-		print("Bought:", item_data["name"], "Remaining:", GameState.money)
+	if GameState.spend_money(item_data["price"]):
+		print("Bought:", item_data["name"])
+		update_money_label()
 	else:
-		print("Not enough money!")
+		print("Not enough money to buy", item_data["name"])
+
 		
