@@ -16,6 +16,7 @@ func _ready():
 	window.close_requested.connect(
 		func(): window.hide()
 	)
+	
 	window.hide()
 	var input_field = original_terminal.get_node("Input")
 	input_field.connect("text_submitted", Callable(self, "_on_command_entered"))
