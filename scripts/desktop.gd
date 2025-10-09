@@ -3,6 +3,7 @@ extends Control
 #buttons for apps
 @onready var tutorialButton = $Background/TutorialButton
 @onready var terminalButton = $Background/TerminalButton
+@onready var browserButton = $Background/BrowserButton # New: Reference to the browser button
 
 
 #scenes for apps
@@ -25,13 +26,17 @@ func initApps():
 		add_child(terminal_app)
 		terminal_app.hide()
 	
-	
+# New: Function to handle the browser button click
+func _on_browser_button_pressed():
+	# This changes the entire scene to the browser
+	get_tree().change_scene_to_file("res://scenes/browser/browser.tscn")
+
 
 func _ready():
 	initApps()
 	
 	tutorialButton.pressed.connect(tutorial_app.openWindow)
 	terminalButton.pressed.connect(terminal_app.openWindow)
-
 	
-	 
+	# New: Connect the browser button's pressed signal to our new function
+	browserButton.pressed.connect(_on_browser_button_pressed)

@@ -1,0 +1,127 @@
+[gd_scene load_steps=13 format=3 uid="uid://cv30by6kbvrf7"]
+
+[ext_resource type="Texture2D" uid="uid://dn3ea01d0q8at" path="res://scenes/browser/Deep-web-1292332_1280-1024x774.jpg" id="1_6di17"]
+[ext_resource type="Texture2D" uid="uid://ld5s5f7hp56n" path="res://assets/browser/Screenshot 2025-10-09 004944.png" id="1_saxid"]
+[ext_resource type="Script" uid="uid://clmwm4ucwal7" path="res://scripts/browser/back_desktop.gd" id="2_8fs3n"]
+[ext_resource type="Script" uid="uid://y1hecem53675" path="res://scripts/browser/SearchBarNavigation.gd" id="2_w536c"]
+[ext_resource type="Script" uid="uid://ci7b1v77qr3vg" path="res://scripts/browser/bank_button_navigator.gd" id="3_h3rux"]
+[ext_resource type="Texture2D" uid="uid://cow08odbj41pe" path="res://assets/browser/boa.png" id="3_jo6mp"]
+[ext_resource type="Texture2D" uid="uid://bt3c38ls8bw60" path="res://assets/browser/Wells_Fargo_Logo_(2020).svg.png" id="4_l3ddy"]
+[ext_resource type="Texture2D" uid="uid://cwropcxit0pag" path="res://assets/browser/Tech.png" id="5_h3rux"]
+[ext_resource type="Texture2D" uid="uid://ct2ll0gnwpduk" path="res://assets/browser/BOI.png" id="6_l3ddy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ma0v"]
+bg_color = Color(0, 0.17976, 0.22039, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_2ma0v"]
+font_size = 32
+
+[sub_resource type="Theme" id="Theme_u461v"]
+
+[node name="Control" type="HBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ExampleScene" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_2ma0v")
+
+[node name="MainContainer" type="MarginContainer" parent="ExampleScene"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="RootBox" type="VBoxContainer" parent="ExampleScene/MainContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="ExampleScene/MainContainer/RootBox"]
+layout_mode = 2
+text = "Deeep web"
+label_settings = SubResource("LabelSettings_2ma0v")
+horizontal_alignment = 1
+
+[node name="_separator_" type="HSeparator" parent="ExampleScene/MainContainer/RootBox"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ExampleScene/MainContainer/RootBox"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.0
+
+[node name="back" type="Button" parent="ExampleScene/MainContainer/RootBox/HBoxContainer"]
+layout_mode = 2
+icon = ExtResource("1_saxid")
+script = ExtResource("2_8fs3n")
+
+[node name="LineEdit" type="LineEdit" parent="ExampleScene/MainContainer/RootBox/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "search bar"
+script = ExtResource("2_w536c")
+
+[node name="_separator_2" type="HSeparator" parent="ExampleScene/MainContainer/RootBox"]
+layout_mode = 2
+
+[node name="vbox_for_deepweb_components" type="VBoxContainer" parent="ExampleScene/MainContainer/RootBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TextureRect" type="TextureRect" parent="ExampleScene/MainContainer/RootBox/vbox_for_deepweb_components"]
+custom_minimum_size = Vector2(400, 400)
+layout_direction = 4
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+size_flags_stretch_ratio = 0.63
+texture = ExtResource("1_6di17")
+expand_mode = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ExampleScene/MainContainer/RootBox/vbox_for_deepweb_components"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="hbox for banks" type="HBoxContainer" parent="ExampleScene/MainContainer/RootBox/vbox_for_deepweb_components"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme = SubResource("Theme_u461v")
+theme_override_constants/separation = 100
+alignment = 1
+script = ExtResource("3_h3rux")
+
+[node name="BOfA" type="Button" parent="ExampleScene/MainContainer/RootBox/vbox_for_deepweb_components/hbox for banks"]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.5
+icon = ExtResource("3_jo6mp")
+icon_alignment = 1
+expand_icon = true
+
+[node name="WellsFargo" type="Button" parent="ExampleScene/MainContainer/RootBox/vbox_for_deepweb_components/hbox for banks"]
+custom_minimum_size = Vector2(200, 160)
+layout_mode = 2
+icon = ExtResource("4_l3ddy")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Techcombank" type="Button" parent="ExampleScene/MainContainer/RootBox/vbox_for_deepweb_components/hbox for banks"]
+layout_mode = 2
+icon = ExtResource("5_h3rux")
+
+[node name="BOI" type="Button" parent="ExampleScene/MainContainer/RootBox/vbox_for_deepweb_components/hbox for banks"]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+icon = ExtResource("6_l3ddy")

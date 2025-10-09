@@ -1,24 +1,170 @@
 {
-	"BOFA": {
-		"IP": "72.12.3.1",
-		"PORTS": [100, 200, 300, 400, 500, 600],
-		"UNSECURED_PORTS": [300, 600],
-		"USERS": {
-			"Mark Wazoski": {
-			"PASSWORD": "Gee@121",
-			"ACC_num": 8891823,
-			"Balance": 38130,
-			},
-			"Lebron Stark": {
-				"PASSWORD": "TERR@1121",
-				"ACC_num": 1231112,
-				"Balance": 72120,
-			},
-			"Captain Philidalphia": {
-				"PASSWORD": "CP@67",
-				"ACC_num": 4255722,
-				"Balance": 40041,
+	"1": {
+		"Techcombank": {
+			"IP": "203.0.113.45",
+			"PORTS": [22, 443, 8080, 5432, 9090],
+			"UNSECURED_PORTS": [8080],
+			"USERS": {
+				"Alvin 'Chip' Munk": {
+					"PASSWORD": "AcornStash#1",
+					"ACC_num": 1122334,
+					"Balance": 54321.88
+				},
+				"Beatrix 'Query' Kiddo": {
+					"PASSWORD": "SQLSlice!77",
+					"ACC_num": 9876543,
+					"Balance": 750112.45
+				},
+				"Caspian 'Cache' Flow": {
+					"PASSWORD": "MemryLeak$23",
+					"ACC_num": 8675309,
+					"Balance": 123456.78
+				}
 			}
 		}
 	},
+	"2": {
+		"WellsFargo": {
+			"IP": "198.51.100.199",
+			"PORTS": [21, 80, 445, 1433, 3389],
+			"UNSECURED_PORTS": [21, 445],
+			"USERS": {
+				"Don 'Data' Draper": {
+					"PASSWORD": "AdMan@ytics60",
+					"ACC_num": 1965007,
+					"Balance": 450600.99
+				},
+				"Eleanor 'Encrypt' Rigby": {
+					"PASSWORD": "LonelyKey&404",
+					"ACC_num": 4041966,
+					"Balance": 1966.40
+				},
+				"Felix 'Firewall' Navidad": {
+					"PASSWORD": "NoEntry!2512",
+					"ACC_num": 1225198,
+					"Balance": 881225.50
+				}
+			}
+		}
+	},
+	"3": {
+		"BOfIndia": {
+			"IP": "192.0.2.111",
+			"PORTS": [53, 161, 443, 1521, 8001],
+			"UNSECURED_PORTS": [53],
+			"USERS": {
+				"Gertrude 'Glitch' Higgins": {
+					"PASSWORD": "SyntaxError!_0",
+					"ACC_num": 1010101,
+					"Balance": 10101.01
+				},
+				"Harold 'Hash' Potter": {
+					"PASSWORD": "SaltyW@nd#256",
+					"ACC_num": 2560314,
+					"Balance": 314159.26
+				},
+				"Irene 'IP' Adler": {
+					"PASSWORD": "Scandal&Bohemia221",
+					"ACC_num": 2211887,
+					"Balance": 188722.10
+				}
+			}
+		}
+	},
+	"4": {
+		"BOFA": {
+			"IP": "10.20.30.40",
+			"PORTS": [23, 110, 139, 993, 5900],
+			"UNSECURED_PORTS": [23, 139],
+			"USERS": {
+				"Jasper 'Java' Jenkins": {
+					"PASSWORD": "CoffeeBean$2.0",
+					"ACC_num": 2000123,
+					"Balance": 2048.00
+				},
+				"Karen 'Kernel' Panic": {
+					"PASSWORD": "SystemHalt!_Panic",
+					"ACC_num": 5005001,
+					"Balance": 500.55
+				},
+				"Leo 'Logic' Bomb": {
+					"PASSWORD": "TickTock*Boom7",
+					"ACC_num": 7774441,
+					"Balance": 9876.54
+				}
+			}
+		}
+	},
+	"5": {
+		"WellsFargo": {
+			"IP": "172.16.8.128",
+			"PORTS": [25, 88, 443, 3306, 6379],
+			"UNSECURED_PORTS": [88],
+			"USERS": {
+				"Morgan 'Malware' Freeman": {
+					"PASSWORD": "VoiceOfGod7_exe",
+					"ACC_num": 7890123,
+					"Balance": 125890.34
+				},
+				"Nancy 'Network' Drew": {
+					"PASSWORD": "HiddenClue?1337",
+					"ACC_num": 1337007,
+					"Balance": 350.07
+				},
+				"Oscar 'OS' Wilde": {
+					"PASSWORD": "WittyRemark@1895",
+					"ACC_num": 1895050,
+					"Balance": 1895.95
+				}
+			}
+		}
+	},
+	"6": {
+		"BOfIndia": {
+			"IP": "203.0.113.250",
+			"PORTS": [123, 465, 587, 8081, 9003],
+			"UNSECURED_PORTS": [123],
+			"USERS": {
+				"Penelope 'Ping' Peabody": {
+					"PASSWORD": "PacketLoss_4U",
+					"ACC_num": 4443332,
+					"Balance": 8080.81
+				},
+				"Quincy 'Quantum' Fields": {
+					"PASSWORD": "Ent@ngled!Bits",
+					"ACC_num": 1618034,
+					"Balance": 271828.18
+				},
+				"Rachel 'Root' Kit": {
+					"PASSWORD": "AdminAccess#1S",
+					"ACC_num": 1000001,
+					"Balance": 999999.99
+				}
+			}
+		}
+	},
+	"7": {
+		"Techcombank": {
+			"IP": "198.18.12.34",
+			"PORTS": [119, 143, 443, 6001, 7547],
+			"UNSECURED_PORTS": [119],
+			"USERS": {
+				"Stanley 'Spam' Can": {
+					"PASSWORD": "MeatyEmail^99",
+					"ACC_num": 9998887,
+					"Balance": 12.34
+				},
+				"Tina 'Trojan' Turner": {
+					"PASSWORD": "SimplyTheB3stH0rse",
+					"ACC_num": 1984008,
+					"Balance": 1984.84
+				},
+				"Ulysses 'USB' Grant": {
+					"PASSWORD": "DriveB4tltle!",
+					"ACC_num": 1865049,
+					"Balance": 1865.49
+				}
+			}
+		}
+	}
 }
