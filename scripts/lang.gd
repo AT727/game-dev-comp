@@ -15,42 +15,23 @@ static func load_json():
 	
 	return data
 
-static func save_json(path: String, changed_data: Dictionary):
-	var file = FileAccess.open(path, FileAccess.WRITE)
-	if file == null:
-		push_error("Cannot open file: %s" % path)
-		return
-	
-	var json_text = JSON.stringify(changed_data, "\t")  
-	file.store_string(json_text)
-	file.close()
-	print("worked")
-
-
 static func hash(text: String):
 	var data = load_json()
 	
-	var day = str(int(data["Day"]))
-	
-	if data[day][text]["UNSECURED_PORTS"].size() == 0:
-		return []
-	else:
-		var context = data[day][text]["UNSECURED_PORTS"]
-		
-		return context
+	if data[text]["UNSECURED_PORTS"].size() == 0:
+		return
 
 static func dig(text: String):
 	var data = load_json()
-	var day = str(int(data["Day"]))
 	
 	var context = []
 	
-	context.append(data[day][text]["IP"])
-	context.append(data[day][text]["PORTS"]) 
+	context.append(data[text]["IP"])
+	context.append(data[text]["PORTS"]) 
 	
 	var users = []
 	
-	for i in data[day][text]["USERS"]:
+	for i in data[text]["USERS"]:
 		users.append(i)
 	
 	context.append(users)
@@ -59,21 +40,12 @@ static func dig(text: String):
 	
 static func scan(text: String):
 	var data = load_json()
-	var day = str(int(data["Day"]))
 	
-	var context = data[day][text]["UNSECURED_PORTS"]
+	var context = data[text]["UNSECURED_PORTS"]
 	
 	return context
 	
-static func Break(text: String):
-	var data = load_json()
-	var day = str(int(data["Day"]))
-	
-	data[day][text]["Access"] = true
-	
-	save_json("res://data.json", data)
-	
-static func string_processor(arr: Array = [], code: int = -1):
+static func string_processor(arr: Array, code: int):
 	
 	if code == 0:
 		var ports = str(arr[1])
@@ -86,7 +58,3 @@ static func string_processor(arr: Array = [], code: int = -1):
 	if code == 1:
 		var string = "%s" % [str(arr)]
 		return string
-		
-	if code == 2:
-		var uns_ports = "%s" % str(arr)
-		return uns_ports
