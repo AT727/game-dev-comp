@@ -6,8 +6,6 @@ class_name CLI
 
 static var  commands = ["dig", "scan", "hash", "break", "sneak", "bridge", "transfer"]
 
-
-
 static func load_json():
 	var file = FileAccess.open("res://data.json", FileAccess.READ)
 	var content = file.get_as_text()
@@ -17,6 +15,16 @@ static func load_json():
 	
 	return data
 
+static func save_json(path: String, changed_data: Dictionary):
+	var file = FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		push_error("Cannot open file: %s" % path)
+		return
+	
+	var json_text = JSON.stringify(changed_data, "\t")  
+	file.store_string(json_text)
+	file.close()
+	print("worked")
 
 
 static func hash(text: String):
@@ -56,6 +64,14 @@ static func scan(text: String):
 	var context = data[day][text]["UNSECURED_PORTS"]
 	
 	return context
+	
+static func Break(text: String):
+	var data = load_json()
+	var day = str(int(data["Day"]))
+	
+	data[day][text]["Access"] = true
+	
+	save_json("res://data.json", data)
 	
 static func string_processor(arr: Array = [], code: int = -1):
 	

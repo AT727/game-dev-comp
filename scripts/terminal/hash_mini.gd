@@ -97,3 +97,5 @@ func _on_command_entered(text: String):
 		data[day_str][bank_key]["UNSECURED_PORTS"] = [tokens[3]]
 
 		save_json("res://data.json", data)
+		
+		

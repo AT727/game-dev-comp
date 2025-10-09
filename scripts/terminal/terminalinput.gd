@@ -58,6 +58,15 @@ func _on_command_entered(text: String):
 				hashinstantiate.hide()
 				
 			)
+			
+	if tokens[1] == "break":
+		var data = CLI.load_json()
+		var day = str(int(data["Day"]))
+		
+		if data[day][tokens[2]]["UNSECURED_PORTS"].size() == 0:
+			CLI.Break(tokens[2])
+		else:
+			processed_string = "Unsecured ports already present."
 	
 	if cont: 
 		var new_text = displayText.instantiate()

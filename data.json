@@ -1,6 +1,7 @@
 {
 	"1": {
 		"BOFA": {
+			"Access": false,
 			"IP": "72.12.3.1",
 			"PORTS": [
 				"100",
@@ -11,6 +12,7 @@
 				"600"
 			],
 			"UNSECURED_PORTS": [
+				"900"
 			],
 			"USERS": {
 				"Captain Philidalphia": {
@@ -31,5 +33,5 @@
 			}
 		}
 	},
-	"Day": 1
+	"Day": 1.0
 }
