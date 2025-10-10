@@ -1,6 +1,7 @@
 {
 	"1": {
 		"Techcombank": {
+			"access": false,
 			"IP": "203.0.113.45",
 			"PORTS": [22, 443, 8080, 5432, 9090],
 			"UNSECURED_PORTS": [8080],
@@ -25,6 +26,7 @@
 	},
 	"2": {
 		"WellsFargo": {
+			"access": false,
 			"IP": "198.51.100.199",
 			"PORTS": [21, 80, 445, 1433, 3389],
 			"UNSECURED_PORTS": [21, 445],
@@ -49,6 +51,7 @@
 	},
 	"3": {
 		"BOfIndia": {
+			"access": false,
 			"IP": "192.0.2.111",
 			"PORTS": [53, 161, 443, 1521, 8001],
 			"UNSECURED_PORTS": [53],
@@ -73,6 +76,7 @@
 	},
 	"4": {
 		"BOFA": {
+			"access": false,
 			"IP": "10.20.30.40",
 			"PORTS": [23, 110, 139, 993, 5900],
 			"UNSECURED_PORTS": [23, 139],
@@ -91,78 +95,6 @@
 					"PASSWORD": "TickTock*Boom7",
 					"ACC_num": 7774441,
 					"Balance": 9876.54
-				}
-			}
-		}
-	},
-	"5": {
-		"WellsFargo": {
-			"IP": "172.16.8.128",
-			"PORTS": [25, 88, 443, 3306, 6379],
-			"UNSECURED_PORTS": [88],
-			"USERS": {
-				"Morgan 'Malware' Freeman": {
-					"PASSWORD": "VoiceOfGod7_exe",
-					"ACC_num": 7890123,
-					"Balance": 125890.34
-				},
-				"Nancy 'Network' Drew": {
-					"PASSWORD": "HiddenClue?1337",
-					"ACC_num": 1337007,
-					"Balance": 350.07
-				},
-				"Oscar 'OS' Wilde": {
-					"PASSWORD": "WittyRemark@1895",
-					"ACC_num": 1895050,
-					"Balance": 1895.95
-				}
-			}
-		}
-	},
-	"6": {
-		"BOfIndia": {
-			"IP": "203.0.113.250",
-			"PORTS": [123, 465, 587, 8081, 9003],
-			"UNSECURED_PORTS": [123],
-			"USERS": {
-				"Penelope 'Ping' Peabody": {
-					"PASSWORD": "PacketLoss_4U",
-					"ACC_num": 4443332,
-					"Balance": 8080.81
-				},
-				"Quincy 'Quantum' Fields": {
-					"PASSWORD": "Ent@ngled!Bits",
-					"ACC_num": 1618034,
-					"Balance": 271828.18
-				},
-				"Rachel 'Root' Kit": {
-					"PASSWORD": "AdminAccess#1S",
-					"ACC_num": 1000001,
-					"Balance": 999999.99
-				}
-			}
-		}
-	},
-	"7": {
-		"Techcombank": {
-			"IP": "198.18.12.34",
-			"PORTS": [119, 143, 443, 6001, 7547],
-			"UNSECURED_PORTS": [119],
-			"USERS": {
-				"Stanley 'Spam' Can": {
-					"PASSWORD": "MeatyEmail^99",
-					"ACC_num": 9998887,
-					"Balance": 12.34
-				},
-				"Tina 'Trojan' Turner": {
-					"PASSWORD": "SimplyTheB3stH0rse",
-					"ACC_num": 1984008,
-					"Balance": 1984.84
-				},
-				"Ulysses 'USB' Grant": {
-					"PASSWORD": "DriveB4tltle!",
-					"ACC_num": 1865049,
-					"Balance": 1865.49
 				}
 			}
 		}
