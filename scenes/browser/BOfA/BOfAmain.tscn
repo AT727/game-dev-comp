@@ -1,0 +1,79 @@
+[gd_scene load_steps=7 format=3 uid="uid://kywihsva4fut"]
+
+[ext_resource type="Texture2D" uid="uid://ld5s5f7hp56n" path="res://assets/browser/Screenshot 2025-10-09 004944.png" id="1_tc0a1"]
+[ext_resource type="Texture2D" uid="uid://cuw1x263y6r1s" path="res://assets/browser/boa main page.png" id="1_xuubx"]
+[ext_resource type="Script" uid="uid://c5ub07v5w8gop" path="res://scripts/browser/back_browser.gd" id="2_8nifb"]
+[ext_resource type="Script" uid="uid://y1hecem53675" path="res://scripts/browser/SearchBarNavigation.gd" id="3_bb56e"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ma0v"]
+bg_color = Color(0, 0.17976, 0.22039, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_2ma0v"]
+font_size = 32
+
+[node name="Control" type="HBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ExampleScene" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_2ma0v")
+
+[node name="MainContainer" type="MarginContainer" parent="ExampleScene"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="RootBox" type="VBoxContainer" parent="ExampleScene/MainContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="ExampleScene/MainContainer/RootBox"]
+layout_mode = 2
+text = "Deeep web"
+label_settings = SubResource("LabelSettings_2ma0v")
+horizontal_alignment = 1
+
+[node name="_separator_" type="HSeparator" parent="ExampleScene/MainContainer/RootBox"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ExampleScene/MainContainer/RootBox"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.0
+
+[node name="back" type="Button" parent="ExampleScene/MainContainer/RootBox/HBoxContainer"]
+layout_mode = 2
+icon = ExtResource("1_tc0a1")
+script = ExtResource("2_8nifb")
+
+[node name="LineEdit" type="LineEdit" parent="ExampleScene/MainContainer/RootBox/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "search bar"
+script = ExtResource("3_bb56e")
+
+[node name="_separator_2" type="HSeparator" parent="ExampleScene/MainContainer/RootBox"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ExampleScene/MainContainer/RootBox"]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="ExampleScene/MainContainer/RootBox/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("1_xuubx")
+expand_mode = 1
