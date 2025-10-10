@@ -1,6 +1,6 @@
 [gd_scene load_steps=10 format=3 uid="uid://bd65klmkqlntn"]
 
-[ext_resource type="Script" uid="uid://bu0u5y0o8y6db" path="res://scripts/desktop.gd" id="1_xnvl7"]
+[ext_resource type="Script" uid="uid://rspdpai4sqlo" path="res://scripts/desktop.gd" id="1_a1iwr"]
 [ext_resource type="Texture2D" uid="uid://bfi3rguqifewx" path="res://assets/desktop.png" id="2_a1iwr"]
 [ext_resource type="Texture2D" uid="uid://qr8teflksbrj" path="res://assets/sprite_sheet.png" id="3_5mnb0"]
 [ext_resource type="Texture2D" uid="uid://dpsqf8pausm00" path="res://assets/Windows_Terminal_logo.svg.png" id="4_ra1mf"]
@@ -31,7 +31,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_xnvl7")
+script = ExtResource("1_a1iwr")
 metadata/_edit_use_anchors_ = true
 
 [node name="Background" type="TextureRect" parent="."]
