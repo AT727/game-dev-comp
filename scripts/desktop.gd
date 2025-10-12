@@ -5,8 +5,6 @@ extends Control
 @onready var terminalButton = $Background/TerminalButton
 @onready var browserButton = $Background/BrowserButton # New: Reference to the browser button
 
-
-
 #scenes for apps
 @onready var tutorialScene = preload("res://scenes/Tutorial.tscn")
 @onready var terminalScene = preload("res://scenes/terminal.tscn")
@@ -44,12 +42,12 @@ func _on_browser_button_pressed():
 func _ready():
 	initApps()
 	
-	FBIAttack_app.call("start_attack")
 	tutorialButton.pressed.connect(tutorial_app.openWindow)
 	terminalButton.pressed.connect(terminal_app.openWindow)
 	
-	
-
-	
 	# New: Connect the browser button's pressed signal to our new function
 	browserButton.pressed.connect(_on_browser_button_pressed)
+	
+	if DataReader.itemData["FBIMeter"] >= 70:
+		FBIAttack_app.start_attack()
+	
