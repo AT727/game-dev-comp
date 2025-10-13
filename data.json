@@ -1,103 +1,143 @@
 {
-	"FBIMeter" : 100,
 	"1": {
+		"BOFA": {
+			"UNSECURED_PORTS": [
+				"500"
+			]
+		},
 		"Techcombank": {
-			"access": false,
 			"IP": "203.0.113.45",
-			"PORTS": [22, 443, 8080, 5432, 9090],
-			"UNSECURED_PORTS": [8080],
+			"PORTS": [
+				22.0,
+				443.0,
+				8080.0,
+				5432.0,
+				9090.0
+			],
+			"UNSECURED_PORTS": [],
 			"USERS": {
-				"Alvin 'Chip' Munk": {
-					"PASSWORD": "AcornStash#1",
-					"ACC_num": 1122334,
-					"Balance": 54321.88
+				"Alvin_Chip_Munk": {
+					"ACC_num": 1122334.0,
+					"Balance": 54321.88,
+					"PASSWORD": "AcornStash#1"
 				},
-				"Beatrix 'Query' Kiddo": {
-					"PASSWORD": "SQLSlice!77",
-					"ACC_num": 9876543,
-					"Balance": 750112.45
+				"Beatrix_Query_Kiddo": {
+					"ACC_num": 9876543.0,
+					"Balance": 750112.45,
+					"PASSWORD": "SQLSlice!77"
 				},
-				"Caspian 'Cache' Flow": {
-					"PASSWORD": "MemryLeak$23",
-					"ACC_num": 8675309,
-					"Balance": 123456.78
+				"Caspian_Cache_Flow": {
+					"ACC_num": 8675309.0,
+					"Balance": 123456.78,
+					"PASSWORD": "MemryLeak$23"
 				}
-			}
+			},
+			"access": false
 		}
 	},
 	"2": {
 		"WellsFargo": {
-			"access": false,
 			"IP": "198.51.100.199",
-			"PORTS": [21, 80, 445, 1433, 3389],
-			"UNSECURED_PORTS": [21, 445],
+			"PORTS": [
+				21.0,
+				80.0,
+				445.0,
+				1433.0,
+				3389.0
+			],
+			"UNSECURED_PORTS": [
+				21.0,
+				445.0
+			],
 			"USERS": {
-				"Don 'Data' Draper": {
-					"PASSWORD": "AdMan@ytics60",
-					"ACC_num": 1965007,
-					"Balance": 450600.99
+				"Don_Data_Draper": {
+					"ACC_num": 1965007.0,
+					"Balance": 450600.99,
+					"PASSWORD": "AdMan@ytics60"
 				},
-				"Eleanor 'Encrypt' Rigby": {
-					"PASSWORD": "LonelyKey&404",
-					"ACC_num": 4041966,
-					"Balance": 1966.40
+				"Eleanor_Encrypt_Rigby": {
+					"ACC_num": 4041966.0,
+					"Balance": 1966.4,
+					"PASSWORD": "LonelyKey&404"
 				},
-				"Felix 'Firewall' Navidad": {
-					"PASSWORD": "NoEntry!2512",
-					"ACC_num": 1225198,
-					"Balance": 881225.50
+				"Felix_Firewall_Navidad": {
+					"ACC_num": 1225198.0,
+					"Balance": 881225.5,
+					"PASSWORD": "NoEntry!2512"
 				}
-			}
+			},
+			"access": false
 		}
 	},
 	"3": {
 		"BOfIndia": {
-			"access": false,
 			"IP": "192.0.2.111",
-			"PORTS": [53, 161, 443, 1521, 8001],
-			"UNSECURED_PORTS": [53],
+			"PORTS": [
+				53.0,
+				161.0,
+				443.0,
+				1521.0,
+				8001.0
+			],
+			"UNSECURED_PORTS": [
+				53.0
+			],
 			"USERS": {
-				"Gertrude 'Glitch' Higgins": {
-					"PASSWORD": "SyntaxError!_0",
-					"ACC_num": 1010101,
-					"Balance": 10101.01
+				"Gertrude_Glitch_Higgins": {
+					"ACC_num": 1010101.0,
+					"Balance": 10101.01,
+					"PASSWORD": "SyntaxError!_0"
 				},
-				"Harold 'Hash' Potter": {
-					"PASSWORD": "SaltyW@nd#256",
-					"ACC_num": 2560314,
-					"Balance": 314159.26
+				"Harold_Hash_Potter": {
+					"ACC_num": 2560314.0,
+					"Balance": 314159.26,
+					"PASSWORD": "SaltyW@nd#256"
 				},
-				"Irene 'IP' Adler": {
-					"PASSWORD": "Scandal&Bohemia221",
-					"ACC_num": 2211887,
-					"Balance": 188722.10
+				"Irene_IP_Adler": {
+					"ACC_num": 2211887.0,
+					"Balance": 188722.1,
+					"PASSWORD": "Scandal&Bohemia221"
 				}
-			}
+			},
+			"access": false
 		}
 	},
 	"4": {
 		"BOFA": {
-			"access": false,
 			"IP": "10.20.30.40",
-			"PORTS": [23, 110, 139, 993, 5900],
-			"UNSECURED_PORTS": [23, 139],
+			"PORTS": [
+				23.0,
+				110.0,
+				139.0,
+				993.0,
+				5900.0
+			],
+			"UNSECURED_PORTS": [
+				23.0,
+				139.0
+			],
 			"USERS": {
-				"Jasper 'Java' Jenkins": {
-					"PASSWORD": "CoffeeBean$2.0",
-					"ACC_num": 2000123,
-					"Balance": 2048.00
+				"Jasper_Java_Jenkins": {
+					"ACC_num": 2000123.0,
+					"Balance": 2048.0,
+					"PASSWORD": "CoffeeBean$2.0"
 				},
-				"Karen 'Kernel' Panic": {
-					"PASSWORD": "SystemHalt!_Panic",
-					"ACC_num": 5005001,
-					"Balance": 500.55
+				"Karen_Kernel_Panic": {
+					"ACC_num": 5005001.0,
+					"Balance": 500.55,
+					"PASSWORD": "SystemHalt!_Panic"
 				},
-				"Leo 'Logic' Bomb": {
-					"PASSWORD": "TickTock*Boom7",
-					"ACC_num": 7774441,
-					"Balance": 9876.54
+				"Leo_Logic_Bomb": {
+					"ACC_num": 7774441.0,
+					"Balance": 9876.54,
+					"PASSWORD": "TickTock*Boom7"
 				}
-			}
+			},
+			"access": false
 		}
-	}
+	},
+	"Balance": 0.0,
+	"Day": 1.0,
+	"Debt": 1000000.0,
+	"FBIMeter": 100.0
 }

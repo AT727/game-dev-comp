@@ -1,4 +1,4 @@
-[gd_scene load_steps=0 format=3 uid="uid://qoesy5ugjhiq"]
+[gd_scene format=3 uid="uid://qoesy5ugjhiq"]
 
 [node name="encryption stage" type="HBoxContainer"]
 size_flags_horizontal = 3

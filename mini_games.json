@@ -1,0 +1,16 @@
+{
+	"1": {
+		"Bridge": {
+			"User": "Alvin_Chip_Munk"
+		},
+		"HASH": {
+			"Answer": "nmap --force open",
+			"Stage 1": "Command line tool is nmap",
+			"Stage 2": "Flag is --force",
+			"Stage 3": "Parameter is open <Enter a port number>"
+		},
+		"Sneak": {
+			"Access": false
+		}
+	}
+}

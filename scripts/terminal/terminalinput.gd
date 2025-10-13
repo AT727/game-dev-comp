@@ -8,6 +8,8 @@ extends Control
 # preload your TerminalInput scene
 var TerminalInputScene = preload("res://scenes/terminal miscs/Input.tscn")
 var displayText = preload("res://scenes/terminal miscs/displayText.tscn")
+var hashmini = preload("res://scenes/terminal miscs/hash_minigame.tscn")
+var sneakmini = preload("res://scenes/terminal miscs/sneak_mini1.tscn")
 
 var cli = CLI.new()
 
@@ -35,6 +37,8 @@ func _on_command_entered(text: String):
 	var a = []
 	var processed_string = ""
 	
+	var cont = true
+	
 	if tokens[1] == "dig":
 		a = CLI.dig(tokens[2])
 		processed_string = CLI.string_processor(a, 0)
@@ -42,11 +46,55 @@ func _on_command_entered(text: String):
 	if tokens[1] == "scan":
 		a = CLI.scan(tokens[2])
 		processed_string = CLI.string_processor(a, 1)
+		
+	if tokens[1] == "hash":
+		if not CLI.hash(tokens[2]).size() == 0:
+			a = CLI.hash(tokens[2])
+			processed_string = CLI.string_processor(a, 2)
+		else:
+			processed_string = ""
+			cont  = false
+			var hashinstantiate = hashmini.instantiate()
+			add_child(hashinstantiate)
+			
+			hashinstantiate.popup_centered()
+			
+			hashinstantiate.close_requested.connect(func():
+				hashinstantiate.hide()
+				
+			)
+			
+	if tokens[1] == "break":
+		var data = CLI.load_json("res://data.json")
+		var day = str(int(data["Day"]))
+		
+		if data[day][tokens[2]]["UNSECURED_PORTS"].size() == 0:
+			CLI.Break(tokens[2])
+		else:
+			processed_string = "Unsecured ports already present."
+			
+	if tokens[1] == "sneak":
+		CLI.sneak(tokens[2])
+		processed_string = ""
+		cont = false
+		
+		var sneakinstance = sneakmini.instantiate()
+		add_child(sneakinstance)
+		sneakinstance.popup_centered()
+		
+		sneakinstance.close_requested.connect(func(): sneakinstance.hide())
 	
-	var new_text = displayText.instantiate()
-	new_text.get_node("Text").text = processed_string
+	if tokens[1] == "bridge":
+		processed_string = CLI.bridge(tokens[2], tokens[3])
 	
-	terminal_parent.add_child(new_text)
+	if tokens[1] == "transfer":
+		processed_string = CLI.transfer(tokens[2])
+	
+	if cont:
+		var new_text = displayText.instantiate()
+		new_text.get_node("Text").text = processed_string
+		
+		terminal_parent.add_child(new_text)
 	
 	var new_terminal = TerminalInputScene.instantiate()
 	
