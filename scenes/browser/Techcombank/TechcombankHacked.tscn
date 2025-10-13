@@ -1,0 +1,105 @@
+[gd_scene load_steps=6 format=3 uid="uid://cpoirmqpli0sc"]
+
+[ext_resource type="Texture2D" uid="uid://ld5s5f7hp56n" path="res://assets/browser/Screenshot 2025-10-09 004944.png" id="1_vr266"]
+[ext_resource type="Script" uid="uid://c5ub07v5w8gop" path="res://scripts/browser/back_browser.gd" id="2_qm24k"]
+[ext_resource type="Script" uid="uid://y1hecem53675" path="res://scripts/browser/SearchBarNavigation.gd" id="3_sdwrc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ma0v"]
+bg_color = Color(0, 0.17976, 0.22039, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_2ma0v"]
+font_size = 32
+
+[node name="Control2" type="HBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ExampleScene" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_2ma0v")
+
+[node name="MainContainer" type="MarginContainer" parent="ExampleScene"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="RootBox" type="VBoxContainer" parent="ExampleScene/MainContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="ExampleScene/MainContainer/RootBox"]
+layout_mode = 2
+text = "Deeep web"
+label_settings = SubResource("LabelSettings_2ma0v")
+horizontal_alignment = 1
+
+[node name="_separator_" type="HSeparator" parent="ExampleScene/MainContainer/RootBox"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ExampleScene/MainContainer/RootBox"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.0
+
+[node name="back" type="Button" parent="ExampleScene/MainContainer/RootBox/HBoxContainer"]
+layout_mode = 2
+icon = ExtResource("1_vr266")
+script = ExtResource("2_qm24k")
+
+[node name="LineEdit" type="LineEdit" parent="ExampleScene/MainContainer/RootBox/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "search bar"
+script = ExtResource("3_sdwrc")
+
+[node name="_separator_2" type="HSeparator" parent="ExampleScene/MainContainer/RootBox"]
+layout_mode = 2
+
+[node name="hbox_for_acc" type="HBoxContainer" parent="ExampleScene/MainContainer/RootBox"]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="acclabel" type="Label" parent="ExampleScene/MainContainer/RootBox/hbox_for_acc"]
+layout_mode = 2
+text = "{
+		\"Techcombank\": {
+			\"IP\": \"203.0.113.45\",
+			\"PORTS\": [
+				22.0,
+				443.0,
+				8080.0,
+				5432.0,
+				9090.0
+			],
+			\"UNSECURED_PORTS\": [],
+			\"USERS\": {
+				\"Alvin_Chip_Munk\": {
+					\"ACC_num\": 1122334.0,
+					\"Balance\": 54321.88,
+					\"PASSWORD\": \"AcornStash#1\"
+				},
+				\"Beatrix_Query_Kiddo\": {
+					\"ACC_num\": 9876543.0,
+					\"Balance\": 750112.45,
+					\"PASSWORD\": \"SQLSlice!77\"
+				},
+				\"Caspian_Cache_Flow\": {
+					\"ACC_num\": 8675309.0,
+					\"Balance\": 123456.78,
+					\"PASSWORD\": \"MemryLeak$23\"
+				}
+			},
+			\"access\": false
+		}"
