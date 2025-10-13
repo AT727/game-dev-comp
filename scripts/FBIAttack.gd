@@ -15,7 +15,6 @@ func _ready():
 	timer.one_shot = false;
 	timer.process_mode = Node.PROCESS_MODE_ALWAYS
 	input.text_submitted.connect(_on_text_submitted)
-	start_attack()
 
 func start_attack():
 	active = true

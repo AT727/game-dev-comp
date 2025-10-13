@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://bu7i1jccdngh"]
+[gd_scene load_steps=2 format=3 uid="uid://dl7pfbw0b6vq0"]
 
-[ext_resource type="Script" uid="uid://gt01bn3s6bgu" path="res://scripts/terminal/hash_mini.gd" id="1_0vd27"]
+[ext_resource type="Script" path="res://scripts/terminal/hash_mini.gd" id="1_0vd27"]
 
 [node name="HashMinigame" type="Window"]
 oversampling_override = 1.0
