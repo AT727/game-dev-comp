@@ -4,8 +4,6 @@ extends Control
 @onready var tutorialButton = $Background/TutorialButton
 @onready var terminalButton = $Background/TerminalButton
 
-
-
 #scenes for apps
 @onready var tutorialScene = preload("res://scenes/Tutorial.tscn")
 @onready var terminalScene = preload("res://scenes/terminal.tscn")

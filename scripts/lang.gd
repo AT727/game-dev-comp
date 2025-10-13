@@ -2,12 +2,14 @@
 #I created a class here to use in terminal window to check which command is being used and how to use it
 extends Resource
 
+
+
 class_name CLI
 
 static var  commands = ["dig", "scan", "hash", "break", "sneak", "bridge", "transfer"]
 
-static func load_json():
-	var file = FileAccess.open("res://data.json", FileAccess.READ)
+static func load_json(path: String):
+	var file = FileAccess.open(path, FileAccess.READ)
 	var content = file.get_as_text()
 	file.close()
 	
@@ -28,7 +30,7 @@ static func save_json(path: String, changed_data: Dictionary):
 
 
 static func hash(text: String):
-	var data = load_json()
+	var data = load_json("res://data.json")
 	
 	var day = str(int(data["Day"]))
 	
@@ -40,7 +42,7 @@ static func hash(text: String):
 		return context
 
 static func dig(text: String):
-	var data = load_json()
+	var data = load_json("res://data.json")
 	var day = str(int(data["Day"]))
 	
 	var context = []
@@ -58,7 +60,7 @@ static func dig(text: String):
 	return context
 	
 static func scan(text: String):
-	var data = load_json()
+	var data = load_json("res://data.json")
 	var day = str(int(data["Day"]))
 	
 	var context = data[day][text]["UNSECURED_PORTS"]
@@ -66,12 +68,61 @@ static func scan(text: String):
 	return context
 	
 static func Break(text: String):
-	var data = load_json()
+	var data = load_json("res://data.json")
 	var day = str(int(data["Day"]))
 	
 	data[day][text]["Access"] = true
 	
 	save_json("res://data.json", data)
+	
+static func sneak(text: String):
+	var data = load_json("res://data.json")
+	var day = str(int(data["Day"]))
+	
+	data[day][text]["Access"] = true
+	
+	save_json("res://data.json", data)
+	
+static func bridge(text: String, user: String):
+	var data = load_json("res://data.json")
+	var day = str(int(data["Day"]))
+	
+	var access = data[day][text]["Access"]
+	
+	var context = load_json("res://mini_games.json")
+	
+	if access and user != "clear":
+		context[day]["Bridge"]["User"] = user
+		
+		save_json("res://mini_games.json", context)
+		
+		return "Done"
+	elif access and user == "clear":
+		context[day]["Bridge"]["User"] = ""
+		save_json("res://mini_games.json", context)
+		
+		return "Cleared"
+	else:
+		return "Access denied"
+		
+static func transfer(text: String):
+	var data = load_json("res://data.json")
+	var context = load_json("res://mini_games.json")
+	
+	var day = str(int(data["Day"]))
+	
+	var user = context[day]["Bridge"]["User"]
+	
+	if user:
+		data["Balance"] += data[day][text]["USERS"][user]["Balance"]
+		data[day][text]["USERS"][user]["Balance"] = 0
+		
+		save_json("res://data.json", data)
+		
+		return "transfered"
+		
+	else:
+		return "no Bridge formed"
 	
 static func string_processor(arr: Array = [], code: int = -1):
 	

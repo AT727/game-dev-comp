@@ -11,21 +11,19 @@
 				"500",
 				"600"
 			],
-			"UNSECURED_PORTS": [
-				"900"
-			],
+			"UNSECURED_PORTS": [],
 			"USERS": {
-				"Captain Philidalphia": {
+				"Captain_Philidalphia": {
 					"ACC_num": "4255722",
-					"Balance": 40041.0,
+					"Balance": 40041,
 					"PASSWORD": "CP@67"
 				},
-				"Lebron Stark": {
+				"Lebron_Stark": {
 					"ACC_num": "1231112",
 					"Balance": 72120.0,
 					"PASSWORD": "TERR@1121"
 				},
-				"Mark Wazoski": {
+				"Mark_Wazoski": {
 					"ACC_num": "8891823",
 					"Balance": 38130.0,
 					"PASSWORD": "Gee@121"
@@ -33,5 +31,7 @@
 			}
 		}
 	},
-	"Day": 1.0
+	"Balance": 0,
+	"Day": 1.0,
+	"Debt": 1000000.0
 }

@@ -1,0 +1,32 @@
+[gd_scene load_steps=2 format=3 uid="uid://d1ogj6es1hke8"]
+
+[ext_resource type="Script" uid="uid://dfr0rkq3crpk1" path="res://scripts/terminal/sneak_mini_1.gd" id="1_jbw07"]
+
+[node name="SneakMini" type="Window"]
+oversampling_override = 1.0
+position = Vector2i(0, 36)
+size = Vector2i(1000, 600)
+mouse_passthrough = true
+script = ExtResource("1_jbw07")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.14170644, 0.080483876, 0.24455711, 1)
+
+[node name="Panel" type="Panel" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Server" type="Control" parent="Panel"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Connections" type="Control" parent="Panel"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0

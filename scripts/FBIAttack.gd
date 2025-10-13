@@ -11,7 +11,7 @@ var active = false
 var time_limit = 2;
 
 func _ready():
-	window.show()
+	window.hide()
 	timer.one_shot = false;
 	timer.process_mode = Node.PROCESS_MODE_ALWAYS
 	input.text_submitted.connect(_on_text_submitted)
