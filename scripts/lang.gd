@@ -2,8 +2,6 @@
 #I created a class here to use in terminal window to check which command is being used and how to use it
 extends Resource
 
-
-
 class_name CLI
 
 static var  commands = ["dig", "scan", "hash", "break", "sneak", "bridge", "transfer"]
@@ -16,29 +14,42 @@ static func load_json(path: String):
 	var data = JSON.parse_string(content)
 	
 	return data
+	
+static func save_json(path: String, changed_data: Dictionary):
+	var file = FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		push_error("Cannot open file: %s" % path)
+		return
+	
+	var json_text = JSON.stringify(changed_data, "\t")  
+	file.store_string(json_text)
+	file.close()
+	print("worked")
 
 static func hash(text: String):
 	var data = load_json("res://data.json")
+
+	var day = str(int(data["Day"]))
 	
-	if data[text]["UNSECURED_PORTS"].size() == 0:
-		return
+	if data[day][text]["UNSECURED_PORTS"].size() == 0:
+		return []
+	else:
+		var context = data[day][text]["UNSECURED_PORTS"]
+		
+		return context
 
 static func dig(text: String):
-<<<<<<< HEAD
 	var data = load_json("res://data.json")
 	var day = str(int(data["Day"]))
-=======
-	var data = load_json()
->>>>>>> 79adfcb0396d1e2e76711aeb8446a1b99a60fab8
 	
 	var context = []
 	
-	context.append(data[text]["IP"])
-	context.append(data[text]["PORTS"]) 
+	context.append(data[day][text]["IP"])
+	context.append(data[day][text]["PORTS"]) 
 	
 	var users = []
 	
-	for i in data[text]["USERS"]:
+	for i in data[day][text]["USERS"]:
 		users.append(i)
 	
 	context.append(users)
@@ -46,18 +57,13 @@ static func dig(text: String):
 	return context
 	
 static func scan(text: String):
-<<<<<<< HEAD
 	var data = load_json("res://data.json")
 	var day = str(int(data["Day"]))
-=======
-	var data = load_json()
->>>>>>> 79adfcb0396d1e2e76711aeb8446a1b99a60fab8
 	
-	var context = data[text]["UNSECURED_PORTS"]
+	var context = data[day][text]["UNSECURED_PORTS"]
 	
 	return context
 	
-<<<<<<< HEAD
 static func Break(text: String):
 	var data = load_json("res://data.json")
 	var day = str(int(data["Day"]))
@@ -116,15 +122,12 @@ static func transfer(text: String):
 		return "no Bridge formed"
 	
 static func string_processor(arr: Array = [], code: int = -1):
-=======
-static func string_processor(arr: Array, code: int):
->>>>>>> 79adfcb0396d1e2e76711aeb8446a1b99a60fab8
 	
 	if code == 0:
 		var ports = str(arr[1])
 		var users = str(arr[2])
 	
-		var string = "IP: %s \n PORTS %s\n Users %s" % [arr[0], ports, users]
+		var string = "IP: %s \nPORTS: %s\nUsers: %s" % [arr[0], ports, users]
 	
 		return string
 		

@@ -1,7 +1,7 @@
 {
 	"1": {
 		"Bridge": {
-			"User": ""
+			"User": "Alvin_Chip_Munk"
 		},
 		"HASH": {
 			"Answer": "nmap --force open",

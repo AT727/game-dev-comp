@@ -8,11 +8,8 @@ extends Control
 # preload your TerminalInput scene
 var TerminalInputScene = preload("res://scenes/terminal miscs/Input.tscn")
 var displayText = preload("res://scenes/terminal miscs/displayText.tscn")
-<<<<<<< HEAD
 var hashmini = preload("res://scenes/terminal miscs/hash_minigame.tscn")
 var sneakmini = preload("res://scenes/terminal miscs/sneak_mini1.tscn")
-=======
->>>>>>> 79adfcb0396d1e2e76711aeb8446a1b99a60fab8
 
 var cli = CLI.new()
 
@@ -40,6 +37,8 @@ func _on_command_entered(text: String):
 	var a = []
 	var processed_string = ""
 	
+	var cont = true
+	
 	if tokens[1] == "dig":
 		a = CLI.dig(tokens[2])
 		processed_string = CLI.string_processor(a, 0)
@@ -47,7 +46,6 @@ func _on_command_entered(text: String):
 	if tokens[1] == "scan":
 		a = CLI.scan(tokens[2])
 		processed_string = CLI.string_processor(a, 1)
-<<<<<<< HEAD
 		
 	if tokens[1] == "hash":
 		if not CLI.hash(tokens[2]).size() == 0:
@@ -91,13 +89,12 @@ func _on_command_entered(text: String):
 	
 	if tokens[1] == "transfer":
 		processed_string = CLI.transfer(tokens[2])
-=======
->>>>>>> 79adfcb0396d1e2e76711aeb8446a1b99a60fab8
 	
-	var new_text = displayText.instantiate()
-	new_text.get_node("Text").text = processed_string
-	
-	terminal_parent.add_child(new_text)
+	if cont:
+		var new_text = displayText.instantiate()
+		new_text.get_node("Text").text = processed_string
+		
+		terminal_parent.add_child(new_text)
 	
 	var new_terminal = TerminalInputScene.instantiate()
 	

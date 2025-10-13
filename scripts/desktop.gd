@@ -3,15 +3,12 @@ extends Control
 #buttons for apps
 @onready var tutorialButton = $Background/TutorialButton
 @onready var terminalButton = $Background/TerminalButton
-<<<<<<< HEAD
-=======
 @onready var browserButton = $Background/BrowserButton # New: Reference to the browser button
->>>>>>> 79adfcb0396d1e2e76711aeb8446a1b99a60fab8
 
 #scenes for apps
-@onready var tutorialScene = preload("res://scenes/Tutorial.tscn")
-@onready var terminalScene = preload("res://scenes/terminal.tscn")
-@onready var FBIAttackScene = preload("res://scenes/FBIAttack.tscn")
+var tutorialScene = preload("res://scenes/Tutorial.tscn")
+var terminalScene = preload("res://scenes/terminal.tscn")
+var FBIAttackScene = preload("res://scenes/FBIAttack.tscn")
 
 #the apps
 var tutorial_app: Node = null
@@ -38,9 +35,16 @@ func initApps():
 	
 # New: Function to handle the browser button click
 func _on_browser_button_pressed():
-	# This changes the entire scene to the browser
 	get_tree().change_scene_to_file("res://scenes/browser/browser.tscn")
 
+static func load_json(path: String):
+	var file = FileAccess.open(path, FileAccess.READ)
+	var content = file.get_as_text()
+	file.close()
+	
+	var data = JSON.parse_string(content)
+	
+	return data
 
 func _ready():
 	initApps()
@@ -51,6 +55,8 @@ func _ready():
 	# New: Connect the browser button's pressed signal to our new function
 	browserButton.pressed.connect(_on_browser_button_pressed)
 	
-	if DataReader.itemData["FBIMeter"] >= 70:
+	var data = load_json("res://data.json")
+	
+	if data["FBIMeter"] >= 70:
 		FBIAttack_app.start_attack()
 	

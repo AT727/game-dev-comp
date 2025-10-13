@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://hg0q8oa55whn"]
 
-[ext_resource type="Script" uid="uid://bmwvj5rpqtpd5" path="res://scripts/FBIAttack.gd" id="1_skoya"]
+[ext_resource type="Script" uid="uid://dkw5skkhosqvm" path="res://scripts/FBIAttack.gd" id="1_skoya"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ks2pq"]
 bg_color = Color(0, 0, 0, 1)
