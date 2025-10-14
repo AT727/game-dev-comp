@@ -39,8 +39,38 @@ BRIDGE: Connect your bank account to the victim's account.
 TRANSFER: Should transfer money to and from.
 
 Hacking process
+💻 Minigame 1: Node Network Hack
+
+Objective:
+Connect safe network nodes while avoiding unsafe ones.
+
+Tutorial Text:
+
+🔹 Connect nodes to form a secure data link.
+🔹 Safe nodes glow green — unsafe ones will cost you lives.
+🔹 Click two nodes to link them.
+🔹 Follow the correct connection pattern shown at the start.
+🔹 You start with 3 lives — lose one for every unsafe or wrong connection.
+🔹 Complete all safe links to override the firewall.
 
 
+🔐 Minigame 2: Encryption Stage Hack
+
+Objective:
+Decrypt encoded messages to find the hidden access command.
+
+Tutorial Text:
+
+🧩 Decode the encrypted string displayed on screen.
+🔹 Each stage uses a different cipher (Caesar, Hex, etc.).
+🔹 Enter the correct decoded command into the terminal.
+🔹 Progress through 3 stages of encryption.
+🔹 A correct command unlocks the next security layer.
+🔹 Mistakes raise your FBI Meter — be careful.
+
+
+Minigame 3: FBI Attack
+Type fast...
 
 
 
