@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://b63e8wdxq4q2g"]
+
+[ext_resource type="Texture2D" uid="uid://uuqeee8crr20" path="res://assets/GameOverScreen.png" id="1_6bcno"]
+[ext_resource type="AudioStream" uid="uid://cqdrrg5rvinbb" path="res://assets/fbi-open-up-earrape-full-made-with-Voicemod.mp3" id="2_qae0b"]
+
+[node name="GameOver" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_6bcno")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_qae0b")
+autoplay = true
