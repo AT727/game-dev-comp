@@ -98,4 +98,5 @@ func _on_command_entered(text: String):
 
 		save_json("res://data.json", data)
 		
-		
+	else:
+		DataReader.data["FBIMeter"] += 30

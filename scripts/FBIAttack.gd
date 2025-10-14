@@ -64,7 +64,12 @@ func _get_random_text	() -> String:
 		"sudo ufw deny from 198.51.100.23 to any comment 'ddos-block'",
 		"sudo tcpdump -i eth0 -c 1000 -w /tmp/spike.pcap",
 		"sudo iptables -I INPUT -s <IP> -j DROP && echo \"blocked <IP>\"",
-		"sudo fail2ban-client status nginx-reqban | grep 'Banned IP list'"]
+		"sudo fail2ban-client status nginx-reqban | grep 'Banned IP list'",
+		"sudo iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT",
+		"/usr/bin/echo \">> INITIALIZING: SYNAPSE LINK\" ; sleep .2 ; /usr/bin/echo \">> LINK: ESTABLISHED",
+		"fork --spawn=shadow_agent --stealth=on ; monitor --attach shadow_agent --live",
+		"sudo printf '[%s] %s\n' \"$(date +%T)\" \"[ACCESS: DENIED — FBIOPERAtOR]\"",
+		"sudo echo ? '>>> user/vault/main: MOUNTED (read-only)' && sudo echo '[SECURE: TRUE]'"]
 	return text[randi() % text.size()]
 	
 	
