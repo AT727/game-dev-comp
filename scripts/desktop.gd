@@ -37,14 +37,6 @@ func initApps():
 func _on_browser_button_pressed():
 	get_tree().change_scene_to_file("res://scenes/browser/browser.tscn")
 
-static func load_json(path: String):
-	var file = FileAccess.open(path, FileAccess.READ)
-	var content = file.get_as_text()
-	file.close()
-	
-	var data = JSON.parse_string(content)
-	
-	return data
 
 func _ready():
 	initApps()
@@ -54,7 +46,6 @@ func _ready():
 	
 	# New: Connect the browser button's pressed signal to our new function
 	browserButton.pressed.connect(_on_browser_button_pressed)
-	
 	
 	
 
