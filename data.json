@@ -1,10 +1,5 @@
 {
 	"1": {
-		"BOFA": {
-			"UNSECURED_PORTS": [
-				"500"
-			]
-		},
 		"Techcombank": {
 			"IP": "203.0.113.45",
 			"PORTS": [
