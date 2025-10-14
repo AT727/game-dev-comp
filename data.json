@@ -27,7 +27,8 @@
 					"PASSWORD": "MemryLeak$23"
 				}
 			},
-			"access": false
+			"access": false,
+			"finished": false
 		}
 	},
 	"2": {
@@ -61,7 +62,8 @@
 					"PASSWORD": "NoEntry!2512"
 				}
 			},
-			"access": false
+			"access": false,
+			"finished": false
 		}
 	},
 	"3": {
@@ -94,7 +96,8 @@
 					"PASSWORD": "Scandal&Bohemia221"
 				}
 			},
-			"access": false
+			"access": false,
+			"finished": false
 		}
 	},
 	"4": {
@@ -128,7 +131,8 @@
 					"PASSWORD": "TickTock*Boom7"
 				}
 			},
-			"access": false
+			"access": false,
+			"finished" :false
 		}
 	},
 	"Balance": 0.0,

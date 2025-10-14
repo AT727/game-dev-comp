@@ -1,8 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://bfv11ewfwd1tg"]
+[gd_scene load_steps=8 format=3 uid="uid://bfv11ewfwd1tg"]
 
+[ext_resource type="Script" uid="uid://nxvg3b7kh0nk" path="res://scripts/browser/Show_data.gd" id="1_0rr1s"]
 [ext_resource type="Texture2D" uid="uid://ld5s5f7hp56n" path="res://assets/browser/Screenshot 2025-10-09 004944.png" id="1_a6e2t"]
-[ext_resource type="Script" uid="uid://c5ub07v5w8gop" path="res://scripts/browser/back_browser.gd" id="2_x0sgu"]
-[ext_resource type="Script" uid="uid://y1hecem53675" path="res://scripts/browser/SearchBarNavigation.gd" id="3_0rr1s"]
+[ext_resource type="Script" uid="uid://clfmuqugutkmr" path="res://scripts/browser/back_browser.gd" id="2_x0sgu"]
+[ext_resource type="Script" uid="uid://roum1563c560" path="res://scripts/browser/SearchBarNavigation.gd" id="3_0rr1s"]
 [ext_resource type="Texture2D" uid="uid://b7ga2i16533m4" path="res://assets/browser/Screenshot 2025-10-09 002545.png" id="4_x0sgu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ma0v"]
@@ -21,6 +22,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_0rr1s")
 
 [node name="ExampleScene" type="PanelContainer" parent="."]
 custom_minimum_size = Vector2(400, 0)
