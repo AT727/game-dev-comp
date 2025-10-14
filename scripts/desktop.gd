@@ -4,16 +4,19 @@ extends Control
 @onready var tutorialButton = $Background/TutorialButton
 @onready var terminalButton = $Background/TerminalButton
 @onready var browserButton = $Background/BrowserButton # New: Reference to the browser button
+@onready var shopButton = $Background/ShopButton
 
 #scenes for apps
 var tutorialScene = preload("res://scenes/Tutorial.tscn")
 var terminalScene = preload("res://scenes/terminal.tscn")
 var FBIAttackScene = preload("res://scenes/FBIAttack.tscn")
+var ShopScene = preload("res://scenes/Shop_UI.tscn")
 
 #the apps
 var tutorial_app: Node = null
 var terminal_app: Node = null
 var FBIAttack_app: Node = null
+var shop_app: Node = null
 
 #func to open the inserted scene
 func initApps():	
@@ -31,6 +34,11 @@ func initApps():
 		FBIAttack_app = FBIAttackScene.instantiate()
 		add_child(FBIAttack_app)
 		FBIAttack_app.hide()
+	
+	if shop_app == null:
+		shop_app = ShopScene.instantiate()
+		add_child(shop_app)
+		shop_app.hide()
 		
 	
 # New: Function to handle the browser button click
@@ -46,6 +54,7 @@ func _ready():
 	
 	# New: Connect the browser button's pressed signal to our new function
 	browserButton.pressed.connect(_on_browser_button_pressed)
+	shopButton.pressed.connect(shop_app.openWindow)
 	
 	
 
