@@ -133,3 +133,10 @@ offset_bottom = 26.0
 grow_horizontal = 2
 grow_vertical = 0
 text = "Shop"
+
+[node name="Label" type="Label" parent="Background"]
+layout_mode = 0
+offset_left = 1709.0
+offset_top = 822.0
+offset_right = 1919.0
+offset_bottom = 896.0

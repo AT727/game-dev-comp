@@ -5,6 +5,7 @@ extends Control
 @onready var terminalButton = $Background/TerminalButton
 @onready var browserButton = $Background/BrowserButton # New: Reference to the browser button
 @onready var shopButton = $Background/ShopButton
+@onready var livesLabel = $Background/Label
 
 #scenes for apps
 var tutorialScene = preload("res://scenes/Tutorial.tscn")
@@ -40,7 +41,6 @@ func initApps():
 		add_child(shop_app)
 		shop_app.hide()
 		
-	
 # New: Function to handle the browser button click
 func _on_browser_button_pressed():
 	get_tree().change_scene_to_file("res://scenes/browser/browser.tscn")
@@ -55,6 +55,8 @@ func _ready():
 	# New: Connect the browser button's pressed signal to our new function
 	browserButton.pressed.connect(_on_browser_button_pressed)
 	shopButton.pressed.connect(shop_app.openWindow)
+
+	
 	
 	
 
@@ -66,5 +68,9 @@ func _process(delta: float):
 	if DataReader.data["numLives"] < 1:
 		DataReader.data["numLives"] += 3 #so it doesn't loop
 		get_tree().change_scene_to_file("res://scenes/GameOver.tscn")
+		
+	livesLabel.text = "Number of Lives: " + str(DataReader.data["numLives"])
+	
+	
 	
 	
