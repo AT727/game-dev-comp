@@ -55,8 +55,22 @@ func _ready():
 	# New: Connect the browser button's pressed signal to our new function
 	browserButton.pressed.connect(_on_browser_button_pressed)
 	
-	var data = load_json("res://data.json")
 	
-	if data["FBIMeter"] >= 70:
+	
+
+func _process(delta: float):
+	print(DataReader.data["FBIMeter"])
+	if DataReader.data["FBIMeter"] > 90:
+		DataReader.data["FBIMeter"] -= 50
 		FBIAttack_app.start_attack()
+		
+	
+	
+	
+	
+	#
+	#
+	#if data["numLives"] < 1:
+		#get_tree().change_scene_to_file("res://scenes/GameOver.tscn")
+	
 	
