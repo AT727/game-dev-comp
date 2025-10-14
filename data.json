@@ -139,6 +139,6 @@
 	"Balance": 0.0,
 	"Day": 1.0,
 	"Debt": 1000000.0,
-	"FBIMeter": 100.0,
+	"FBIMeter": 0.0,
 	"numLives": 3.0
 }
