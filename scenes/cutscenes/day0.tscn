@@ -1,0 +1,162 @@
+[gd_scene load_steps=9 format=3 uid="uid://rustfj3mh4lm"]
+
+[ext_resource type="Texture2D" uid="uid://dod5q5hy02rlv" path="res://assets/background_of_cutscene_1.png" id="1_fvat8"]
+[ext_resource type="Shader" uid="uid://kb6t3khnfb2g" path="res://assets/shaders/bg_blur.gdshader" id="1_pq7hw"]
+[ext_resource type="Texture2D" uid="uid://dmoiwpii6ul1p" path="res://assets/cutscenes/mafia1.png" id="3_pq7hw"]
+[ext_resource type="FontFile" uid="uid://bgd0c0hw7m2vf" path="res://assets/fonts/PlayfairDisplay-VariableFont_wght.ttf" id="4_k5ve2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_we3mf"]
+shader = ExtResource("1_pq7hw")
+shader_parameter/blur_amount = 0.0
+
+[sub_resource type="Animation" id="Animation_pq7hw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/blur_amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CanvasLayer/Panel:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../CanvasLayer/Panel/RichTextLabel:text")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["Your father, he died today, right…
+"]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Sprite2D:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_q0tup"]
+resource_name = "blurondialogue"
+length = 18.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/blur_amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3, 3.2666667, 16.4, 17),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 5.0, 5.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CanvasLayer/Panel:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(3, 17),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../CanvasLayer/Panel/RichTextLabel:text")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(4.3333335, 6.0666666, 7.5333333, 9.033334, 10.566667, 12.033334, 13.666667, 15.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": ["Your father, he died today, right…
+", "My condolences…", "But, he died with a lot of debt. And as his heir, it falls on you.", "I know, I know this is sudden but we need the money….
+", "Ay. You get me? We need the money in 4 days.", "1 Million dollar…
+", "My boys will come to check on ya everyday.", "Ay. You get me? We need the money in 4 days."]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Sprite2D:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(3, 17),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_k5ve2"]
+_data = {
+&"RESET": SubResource("Animation_pq7hw"),
+&"blurondialogue": SubResource("Animation_q0tup")
+}
+
+[node name="Node2D" type="Node2D"]
+
+[node name="background" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_we3mf")
+position = Vector2(960, 449.5)
+scale = Vector2(1.3636364, 1.1705729)
+texture = ExtResource("1_fvat8")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(251.00006, 422)
+scale = Vector2(1.4565217, 1.4565217)
+texture = ExtResource("3_pq7hw")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Panel" parent="CanvasLayer"]
+visible = false
+offset_left = 3.0
+offset_top = 711.0
+offset_right = 1918.0
+offset_bottom = 901.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Panel"]
+layout_mode = 0
+offset_right = 1917.0
+offset_bottom = 190.0
+theme_override_fonts/normal_font = ExtResource("4_k5ve2")
+theme_override_font_sizes/normal_font_size = 60
+text = "Your father, he died today, right…
+"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../background")
+libraries = {
+&"": SubResource("AnimationLibrary_k5ve2")
+}
+autoplay = "blurondialogue"

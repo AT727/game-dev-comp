@@ -1,0 +1,156 @@
+[gd_scene load_steps=9 format=3 uid="uid://cg0mox2xb60c0"]
+
+[ext_resource type="Shader" uid="uid://kb6t3khnfb2g" path="res://assets/shaders/bg_blur.gdshader" id="1_vfnja"]
+[ext_resource type="Texture2D" uid="uid://djcex4v2klq5y" path="res://assets/cutscenes/day1bg.png" id="2_ivtog"]
+[ext_resource type="Texture2D" uid="uid://dmoiwpii6ul1p" path="res://assets/cutscenes/mafia1.png" id="3_6s03r"]
+[ext_resource type="FontFile" uid="uid://bgd0c0hw7m2vf" path="res://assets/fonts/PlayfairDisplay-VariableFont_wght.ttf" id="4_oy4ce"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_if3vg"]
+shader = ExtResource("1_vfnja")
+shader_parameter/blur_amount = 0.0
+
+[sub_resource type="Animation" id="Animation_yb7fl"]
+resource_name = "cutscene"
+length = 12.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Mafia:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(3, 8.966666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/Panel:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(3, 9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Background:material:shader_parameter/blur_amount")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 3, 9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 5.0, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CanvasLayer/Panel/RichTextLabel:text")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(3, 5.0333333, 7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": ["Ha! I see.", "You did a great job. If you keep this pace. We may even recruit you.", "Good Luck for tomorrow blud. The dude tomorrow is a bit rowdy."]
+}
+
+[sub_resource type="Animation" id="Animation_lc6x8"]
+length = 11.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Mafia:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-0.3, 3, 9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/Panel:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(-0.33333334, 3, 9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Background:material:shader_parameter/blur_amount")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(-0.3, 0, 3, 9),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 5.0, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CanvasLayer/Panel/RichTextLabel:text")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(3, 5, 7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": ["Ahhhhhh......", "You are done with your debt.", "It was pleasant doing bussiness with you. "]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_73y4d"]
+_data = {
+&"RESET": SubResource("Animation_lc6x8"),
+&"cutscene": SubResource("Animation_yb7fl")
+}
+
+[node name="Day4Pass" type="Node2D"]
+
+[node name="Background" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_if3vg")
+position = Vector2(961, 450)
+scale = Vector2(1.2513021, 0.8769531)
+texture = ExtResource("2_ivtog")
+
+[node name="Mafia" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(183.00002, 507)
+scale = Vector2(1.0504557, 1.0504557)
+texture = ExtResource("3_6s03r")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Panel" parent="CanvasLayer"]
+visible = false
+offset_left = 3.0
+offset_top = 711.0
+offset_right = 1918.0
+offset_bottom = 901.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Panel"]
+layout_mode = 0
+offset_right = 1917.0
+offset_bottom = 190.0
+theme_override_fonts/normal_font = ExtResource("4_oy4ce")
+theme_override_font_sizes/normal_font_size = 60
+text = "If you want to join us, call me."
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_73y4d")
+}
+autoplay = "RESET"
