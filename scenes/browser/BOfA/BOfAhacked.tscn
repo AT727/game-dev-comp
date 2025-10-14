@@ -1,0 +1,108 @@
+[gd_scene load_steps=6 format=3 uid="uid://ddsbcjw2l4cq0"]
+
+[ext_resource type="Texture2D" uid="uid://ld5s5f7hp56n" path="res://assets/browser/Screenshot 2025-10-09 004944.png" id="1_7n7rc"]
+[ext_resource type="Script" uid="uid://c5ub07v5w8gop" path="res://scripts/browser/back_browser.gd" id="2_d8sod"]
+[ext_resource type="Script" uid="uid://y1hecem53675" path="res://scripts/browser/SearchBarNavigation.gd" id="3_kfa8y"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ma0v"]
+bg_color = Color(0, 0.17976, 0.22039, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_2ma0v"]
+font_size = 32
+
+[node name="Control2" type="HBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ExampleScene" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_2ma0v")
+
+[node name="MainContainer" type="MarginContainer" parent="ExampleScene"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="RootBox" type="VBoxContainer" parent="ExampleScene/MainContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="ExampleScene/MainContainer/RootBox"]
+layout_mode = 2
+text = "Deeep web"
+label_settings = SubResource("LabelSettings_2ma0v")
+horizontal_alignment = 1
+
+[node name="_separator_" type="HSeparator" parent="ExampleScene/MainContainer/RootBox"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ExampleScene/MainContainer/RootBox"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.0
+
+[node name="back" type="Button" parent="ExampleScene/MainContainer/RootBox/HBoxContainer"]
+layout_mode = 2
+icon = ExtResource("1_7n7rc")
+script = ExtResource("2_d8sod")
+
+[node name="LineEdit" type="LineEdit" parent="ExampleScene/MainContainer/RootBox/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "search bar"
+script = ExtResource("3_kfa8y")
+
+[node name="_separator_2" type="HSeparator" parent="ExampleScene/MainContainer/RootBox"]
+layout_mode = 2
+
+[node name="hbox for acc" type="HBoxContainer" parent="ExampleScene/MainContainer/RootBox"]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Label" type="Label" parent="ExampleScene/MainContainer/RootBox/hbox for acc"]
+layout_mode = 2
+text = "{
+		\"BOFA\": {
+			\"IP\": \"10.20.30.40\",
+			\"PORTS\": [
+				23.0,
+				110.0,
+				139.0,
+				993.0,
+				5900.0
+			],
+			\"UNSECURED_PORTS\": [
+				23.0,
+				139.0
+			],
+			\"USERS\": {
+				\"Jasper_Java_Jenkins\": {
+					\"ACC_num\": 2000123.0,
+					\"Balance\": 2048.0,
+					\"PASSWORD\": \"CoffeeBean$2.0\"
+				},
+				\"Karen_Kernel_Panic\": {
+					\"ACC_num\": 5005001.0,
+					\"Balance\": 500.55,
+					\"PASSWORD\": \"SystemHalt!_Panic\"
+				},
+				\"Leo_Logic_Bomb\": {
+					\"ACC_num\": 7774441.0,
+					\"Balance\": 9876.54,
+					\"PASSWORD\": \"TickTock*Boom7\"
+				}
+			},
+			\"access\": true
+		}"

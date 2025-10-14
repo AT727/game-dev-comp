@@ -8,7 +8,7 @@ extends Control
  
 var target_text = ""
 var active = false
-var time_limit = 2;
+var time_limit = 25;
 
 func _ready():
 	window.hide()
@@ -42,12 +42,17 @@ func _on_text_submitted(text):
 		_end_attack(true)
 
 func _end_attack(success: bool):
+	var data = load_json("res://data.json")
+	
 	active = false
 	timer.stop()
 	if success:
 		word_label.text = "✅ Success!"
+		DataReader.data["FBIMeter"] -= 40
+		
 	else:
 		word_label.text = "❌ Time’s up!"
+		data["numLives"] -= 1
 	await get_tree().create_timer(1.5).timeout
 	window.queue_free()
 	
@@ -59,5 +64,20 @@ func _get_random_text	() -> String:
 		"sudo ufw deny from 198.51.100.23 to any comment 'ddos-block'",
 		"sudo tcpdump -i eth0 -c 1000 -w /tmp/spike.pcap",
 		"sudo iptables -I INPUT -s <IP> -j DROP && echo \"blocked <IP>\"",
-		"sudo fail2ban-client status nginx-reqban | grep 'Banned IP list'"]
+		"sudo fail2ban-client status nginx-reqban | grep 'Banned IP list'",
+		"sudo iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT",
+		"/usr/bin/echo \">> INITIALIZING: SYNAPSE LINK\" ; sleep .2 ; /usr/bin/echo \">> LINK: ESTABLISHED",
+		"fork --spawn=shadow_agent --stealth=on ; monitor --attach shadow_agent --live",
+		"sudo printf '[%s] %s\n' \"$(date +%T)\" \"[ACCESS: DENIED — FBIOPERAtOR]\"",
+		"sudo echo ? '>>> user/vault/main: MOUNTED (read-only)' && sudo echo '[SECURE: TRUE]'"]
 	return text[randi() % text.size()]
+	
+	
+static func load_json(path: String):
+	var file = FileAccess.open(path, FileAccess.READ)
+	var content = file.get_as_text()
+	file.close()
+	
+	var data = JSON.parse_string(content)
+	
+	return data

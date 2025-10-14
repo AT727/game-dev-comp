@@ -13,17 +13,17 @@
 			"USERS": {
 				"Alvin_Chip_Munk": {
 					"ACC_num": 1122334.0,
-					"Balance": 54321.88,
+					"Balance": 102920.03,
 					"PASSWORD": "AcornStash#1"
 				},
 				"Beatrix_Query_Kiddo": {
 					"ACC_num": 9876543.0,
-					"Balance": 750112.45,
+					"Balance": 140392.30,
 					"PASSWORD": "SQLSlice!77"
 				},
 				"Caspian_Cache_Flow": {
 					"ACC_num": 8675309.0,
-					"Balance": 123456.78,
+					"Balance": 92839.54,
 					"PASSWORD": "MemryLeak$23"
 				}
 			},
@@ -48,17 +48,17 @@
 			"USERS": {
 				"Don_Data_Draper": {
 					"ACC_num": 1965007.0,
-					"Balance": 450600.99,
+					"Balance": 79382.93,
 					"PASSWORD": "AdMan@ytics60"
 				},
 				"Eleanor_Encrypt_Rigby": {
 					"ACC_num": 4041966.0,
-					"Balance": 1966.4,
+					"Balance": 120338.23,
 					"PASSWORD": "LonelyKey&404"
 				},
 				"Felix_Firewall_Navidad": {
 					"ACC_num": 1225198.0,
-					"Balance": 881225.5,
+					"Balance": 179202.92,
 					"PASSWORD": "NoEntry!2512"
 				}
 			},
@@ -82,17 +82,17 @@
 			"USERS": {
 				"Gertrude_Glitch_Higgins": {
 					"ACC_num": 1010101.0,
-					"Balance": 10101.01,
+					"Balance": 101010.01,
 					"PASSWORD": "SyntaxError!_0"
 				},
 				"Harold_Hash_Potter": {
 					"ACC_num": 2560314.0,
-					"Balance": 314159.26,
+					"Balance": 114159.26,
 					"PASSWORD": "SaltyW@nd#256"
 				},
 				"Irene_IP_Adler": {
 					"ACC_num": 2211887.0,
-					"Balance": 188722.1,
+					"Balance": 128722.1,
 					"PASSWORD": "Scandal&Bohemia221"
 				}
 			},
@@ -117,17 +117,17 @@
 			"USERS": {
 				"Jasper_Java_Jenkins": {
 					"ACC_num": 2000123.0,
-					"Balance": 2048.0,
+					"Balance": 93847.48,
 					"PASSWORD": "CoffeeBean$2.0"
 				},
 				"Karen_Kernel_Panic": {
 					"ACC_num": 5005001.0,
-					"Balance": 500.55,
+					"Balance": 200298.55,
 					"PASSWORD": "SystemHalt!_Panic"
 				},
 				"Leo_Logic_Bomb": {
 					"ACC_num": 7774441.0,
-					"Balance": 9876.54,
+					"Balance": 208976.54,
 					"PASSWORD": "TickTock*Boom7"
 				}
 			},
@@ -138,5 +138,6 @@
 	"Balance": 0.0,
 	"Day": 1.0,
 	"Debt": 1000000.0,
-	"FBIMeter": 100.0
+	"FBIMeter": 0.0,
+	"numLives": 2.0
 }

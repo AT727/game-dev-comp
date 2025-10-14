@@ -359,5 +359,6 @@ func Game_over(cond: bool):
 		print("won")
 	else:
 		print("lost")
+		DataReader.data["FBIMeter"] += 10
 		queue_free()
 		
