@@ -5,6 +5,7 @@ extends Control
 @onready var terminalButton = $Background/TerminalButton
 @onready var browserButton = $Background/BrowserButton # New: Reference to the browser button
 @onready var shopButton = $Background/ShopButton
+@onready var timer = $Timer
 
 #scenes for apps
 var tutorialScene = preload("res://scenes/Tutorial.tscn")
@@ -45,6 +46,25 @@ func initApps():
 func _on_browser_button_pressed():
 	get_tree().change_scene_to_file("res://scenes/browser/browser.tscn")
 
+func load_json(path: String):
+	var file = FileAccess.open(path, FileAccess.READ)
+	var content = file.get_as_text()
+	file.close()
+	
+	var data = JSON.parse_string(content)
+	
+	return data
+	
+func save_json(path: String, changed_data: Dictionary):
+	var file = FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		push_error("Cannot open file: %s" % path)
+		return
+	
+	var json_text = JSON.stringify(changed_data, "\t")  
+	file.store_string(json_text)
+	file.close()
+	print("worked")
 
 func _ready():
 	initApps()
@@ -56,7 +76,13 @@ func _ready():
 	browserButton.pressed.connect(_on_browser_button_pressed)
 	shopButton.pressed.connect(shop_app.openWindow)
 	
+	var context = load_json("res://data.json") 
 	
+	context["Day"] += 1
+	
+	await get_tree().create_timer(600).timeout
+	print("Timer finished! Updating JSON...")
+	save_json("res://data.json", context)
 
 func _process(delta: float):
 	if DataReader.data["FBIMeter"] > 90:
@@ -66,5 +92,7 @@ func _process(delta: float):
 	if DataReader.data["numLives"] < 1:
 		DataReader.data["numLives"] += 3 #so it doesn't loop
 		get_tree().change_scene_to_file("res://scenes/GameOver.tscn")
+		
+	
 	
 	
