@@ -131,9 +131,10 @@
 			"access": false
 		}
 	},
-	"Balance": 0.0,
+	"Balance": -1880000.0,
 	"Day": 1.0,
 	"Debt": 1000000.0,
-	"FBIMeter": 100.0,
-	"numLives": 3.0
+	"FBIMeter": 0.0,
+	"numLives": 20.0,
+	"timeLimit_FBI": 27.0
 }

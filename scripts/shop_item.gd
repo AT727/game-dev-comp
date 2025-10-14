@@ -1,21 +1,46 @@
 extends PanelContainer
 
-# 1. Get a reference to the AnimationPlayer node 
-# The '$' is shorthand for get_node("AnimationPlayer")
-@export var anim_player: AnimationPlayer 
+@export var anim_player: AnimationPlayer
+# Path to your JSON data file. You can change this in the Inspector.
+@export var data_file_path: String = "res://data.json"
 
-# Called when the node enters the scene tree for the first time.
 func _ready():
-	# We don't need anything here yet, but we keep the function.
-	scale = Vector2(1.0, 1.0)  
+	scale = Vector2(1.0, 1.0)
 
-# Called when the mouse cursor enters the area of the PanelContainer
 func _on_mouse_entered():
-	# 2. Tell the AnimationPlayer to play the "hover_in" animation (growing)
 	anim_player.play("hover_in")
 
-
-# Called when the mouse cursor leaves the area of the PanelContainer
 func _on_mouse_exited():
-	# 3. Tell the AnimationPlayer to play the "hover_out" animation (shrinking)
 	anim_player.play("hover_out")
+
+# This function handles all input events, including clicks.
+func _gui_input(event: InputEvent):
+	# We only care about the left mouse button being pressed down.
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
+		
+		# --- New: Play the click animation ---
+		if anim_player:
+			anim_player.play("pressed")
+		
+		# --- 1. Load and Parse the JSON File ---
+		var file = FileAccess.open(data_file_path, FileAccess.READ)
+		if file == null:
+			printerr("Failed to open data file: ", data_file_path)
+			return
+		
+		var data = JSON.parse_string(file.get_as_text())
+		if data == null:
+			printerr("Failed to parse JSON from file: ", data_file_path)
+			return
+
+		# --- 2. Modify the Values ---
+		data["Balance"] -= 100000.0
+		data["numLives"] += 1.0
+		
+		# Optional: Print the new values to the output log to confirm the change
+		print("Button clicked! New Balance: ", data["Balance"], ", New Lives: ", data["numLives"])
+
+		# --- 3. Save the Modified Data Back to the File ---
+		var json_string = JSON.stringify(data, "\t") # The "\t" makes it neatly formatted
+		file = FileAccess.open(data_file_path, FileAccess.WRITE)
+		file.store_string(json_string)

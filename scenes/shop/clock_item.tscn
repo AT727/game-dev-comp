@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://dw4ndyxs5lxma"]
+[gd_scene load_steps=7 format=3 uid="uid://dw4ndyxs5lxma"]
 
-[ext_resource type="Script" uid="uid://cqtdktbs3gism" path="res://scripts/shop_item.gd" id="1_hy2ae"]
+[ext_resource type="Script" uid="uid://cvaj37hp8hmvo" path="res://scripts/shop_item.gd" id="1_wevxw"]
+[ext_resource type="Texture2D" uid="uid://hh45xukdjcxs" path="res://assets/shop/image-removebg-preview.png" id="2_salq1"]
 
 [sub_resource type="Animation" id="Animation_wa6yl"]
 length = 0.001
@@ -58,7 +59,9 @@ _data = {
 
 [node name="Item (Panel Container)" type="PanelContainer"]
 custom_minimum_size = Vector2(150, 150)
-script = ExtResource("1_hy2ae")
+offset_right = 380.0
+offset_bottom = 469.0
+script = ExtResource("1_wevxw")
 
 [node name="VBox_Content" type="VBoxContainer" parent="."]
 layout_mode = 2
@@ -66,13 +69,14 @@ mouse_filter = 2
 
 [node name="Name_Label" type="Label" parent="VBox_Content"]
 layout_mode = 2
-text = "Overclock Serum"
+text = "Extra Time"
 horizontal_alignment = 1
 
-[node name="Icon_Space" type="Control" parent="VBox_Content"]
+[node name="TextureRect" type="TextureRect" parent="VBox_Content"]
+custom_minimum_size = Vector2(380, 400)
 layout_mode = 2
-size_flags_vertical = 3
-mouse_filter = 2
+texture = ExtResource("2_salq1")
+expand_mode = 1
 
 [node name="Price_Label" type="Label" parent="VBox_Content"]
 layout_mode = 2
@@ -82,7 +86,7 @@ horizontal_alignment = 1
 [node name="Buy_Button" type="Button" parent="VBox_Content"]
 layout_mode = 2
 mouse_filter = 2
-text = "BUY"
+text = "BUY (becareful)"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

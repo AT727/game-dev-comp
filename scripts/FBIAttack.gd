@@ -8,7 +8,6 @@ extends Control
  
 var target_text = ""
 var active = false
-var time_limit = 25;
 
 func _ready():
 	window.hide()
@@ -24,7 +23,7 @@ func start_attack():
 	timer.timeout.connect(_on_timer_timeout)
 	window.show()
 	window.grab_focus()
-	timer.start(time_limit)
+	timer.start(DataReader.data["timeLimit_FBI"])
 	timer_label.text = str(timer.time_left)
 	
 func _process(delta):

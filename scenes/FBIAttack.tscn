@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://hg0q8oa55whn"]
 
-[ext_resource type="Script" uid="uid://dkw5skkhosqvm" path="res://scripts/FBIAttack.gd" id="1_skoya"]
+[ext_resource type="Script" uid="uid://dkw5skkhosqvm" path="res://scripts/FBIAttack.gd" id="1_kovni"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ks2pq"]
 bg_color = Color(0, 0, 0, 1)
@@ -34,7 +34,7 @@ offset_right = 18.0
 offset_bottom = 35.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_skoya")
+script = ExtResource("1_kovni")
 
 [node name="Window" type="Window" parent="."]
 oversampling_override = 1.0

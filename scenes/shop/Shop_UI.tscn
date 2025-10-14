@@ -1,0 +1,67 @@
+[gd_scene load_steps=7 format=3 uid="uid://dshj0y74jtisv"]
+
+[ext_resource type="Texture2D" uid="uid://ld5s5f7hp56n" path="res://assets/browser/Screenshot 2025-10-09 004944.png" id="1_hltln"]
+[ext_resource type="PackedScene" uid="uid://dw4ndyxs5lxma" path="res://scenes/shop/clock_item.tscn" id="1_j4c5t"]
+[ext_resource type="Script" uid="uid://clmwm4ucwal7" path="res://scripts/browser/back_desktop.gd" id="2_h5hfv"]
+[ext_resource type="PackedScene" uid="uid://dq2okmxev3r1b" path="res://scenes/shop/life_item.tscn" id="2_my114"]
+[ext_resource type="Script" uid="uid://dkeexnabmhi0p" path="res://scripts/shop/script.gd" id="3_h5hfv"]
+[ext_resource type="Script" uid="uid://bfrg22crd28pd" path="res://scripts/shop/clock_item.gd" id="5_thp8o"]
+
+[node name="Shop_Ui" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -4.0
+offset_right = 2.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Main_Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox_Main_Content" type="VBoxContainer" parent="Main_Panel"]
+layout_mode = 2
+
+[node name="back" type="Button" parent="Main_Panel/VBox_Main_Content"]
+layout_mode = 2
+icon = ExtResource("1_hltln")
+script = ExtResource("2_h5hfv")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Main_Panel/VBox_Main_Content"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+alignment = 2
+
+[node name="Label" type="Label" parent="Main_Panel/VBox_Main_Content/HBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 2
+script = ExtResource("3_h5hfv")
+
+[node name="Title_Label (Label1)" type="Label" parent="Main_Panel/VBox_Main_Content"]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Items to Buy
+"
+horizontal_alignment = 1
+uppercase = true
+
+[node name="Center_Item_Row (CenterContainer)" type="CenterContainer" parent="Main_Panel/VBox_Main_Content"]
+layout_mode = 2
+
+[node name="HBox_Items (HBoxContainer)" type="HBoxContainer" parent="Main_Panel/VBox_Main_Content/Center_Item_Row (CenterContainer)"]
+layout_mode = 2
+
+[node name="time" parent="Main_Panel/VBox_Main_Content/Center_Item_Row (CenterContainer)/HBox_Items (HBoxContainer)" instance=ExtResource("1_j4c5t")]
+layout_mode = 2
+script = ExtResource("5_thp8o")
+
+[node name="life" parent="Main_Panel/VBox_Main_Content/Center_Item_Row (CenterContainer)/HBox_Items (HBoxContainer)" instance=ExtResource("2_my114")]
+layout_mode = 2
