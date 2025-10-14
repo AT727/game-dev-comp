@@ -59,18 +59,12 @@ func _ready():
 	
 
 func _process(delta: float):
-	print(DataReader.data["FBIMeter"])
 	if DataReader.data["FBIMeter"] > 90:
 		DataReader.data["FBIMeter"] -= 50
 		FBIAttack_app.start_attack()
-		
 	
-	
-	
-	
-	#
-	#
-	#if data["numLives"] < 1:
-		#get_tree().change_scene_to_file("res://scenes/GameOver.tscn")
+	if DataReader.data["numLives"] < 1:
+		DataReader.data["numLives"] += 3 #so it doesn't loop
+		get_tree().change_scene_to_file("res://scenes/GameOver.tscn")
 	
 	
