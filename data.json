@@ -111,8 +111,6 @@
 				5900.0
 			],
 			"UNSECURED_PORTS": [
-				23.0,
-				139.0
 			],
 			"USERS": {
 				"Jasper_Java_Jenkins": {
@@ -139,5 +137,5 @@
 	"Day": 1.0,
 	"Debt": 1000000.0,
 	"FBIMeter": 0.0,
-	"numLives": 2.0
+	"numLives": 2.0,
 }

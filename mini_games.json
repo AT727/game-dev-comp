@@ -1,7 +1,7 @@
 {
 	"1": {
 		"Bridge": {
-			"User": "Alvin_Chip_Munk"
+			"User": ""
 		},
 		"HASH": {
 			"Answer": "nmap --force open",
@@ -11,6 +11,42 @@
 		},
 		"Sneak": {
 			"Access": false
+		}
+	},
+	"2": {
+		"HASH": {
+			
+		},
+		"Sneak":{
+			"Access": false
+		},
+		"Bridge": {
+			"User": ""
+		}
+	},
+	"3": {
+		"HASH": {
+			
+		},
+		"Sneak": {
+			"Access": false,
+		},
+		"Bridge": {
+			"User": ""
+		}
+	},
+	"4": {
+		"HASH": {
+			"Answer": "pluto --gut try",
+			"Stage 1": "Command line tool is pluto",
+			"Stage 2": "Flag is --gut",
+			"Stage 3": "Parameter is try <Enter a port number>"
+		},
+		"Sneak": {
+			"Access": false,
+		},
+		"Bridge": {
+			"User": ""
 		}
 	}
 }
